@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Grabado del comedor de Vera: banco corrido, mesas y lámparas colgantes.">
+  <title>El comedor</title>
+  <defs>
+    <pattern id="hatchA" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(0)">
+      <line x1="0" y1="0.5" x2="6" y2="0.5" stroke="#4A121B" stroke-width="1" stroke-opacity=".26"/>
+    </pattern>
+    <pattern id="hatchAd" width="4" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0.5" x2="4" y2="0.5" stroke="#4A121B" stroke-width="1" stroke-opacity=".5"/>
+    </pattern>
+    <linearGradient id="fadeA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="mA"><rect width="1200" height="900" fill="url(#fadeA)"/></mask>
+  </defs>
+
+  <rect width="1200" height="900" fill="#F4EDE2"/>
+  <rect width="1200" height="900" fill="url(#hatchA)" mask="url(#mA)"/>
+
+  <g fill="none" stroke="#17110F" stroke-width="2.4" stroke-linecap="square">
+    <!-- pared del fondo y arco de ventana -->
+    <path d="M0 470 H1200"/>
+    <path d="M132 470 V232 a86 86 0 0 1 172 0 V470" stroke-width="2.8"/>
+    <path d="M218 470 V150" stroke-width="1.4"/>
+    <path d="M132 300 H304" stroke-width="1.4"/>
+    <!-- banco corrido -->
+    <path d="M0 470 H1200" />
+    <path d="M60 470 V392 H1140 V470" stroke-width="2.8"/>
+    <path d="M60 424 H1140" stroke-width="1.2"/>
+    <!-- respaldo capitoné -->
+    <path d="M232 392 V470M404 392 V470M576 392 V470M748 392 V470M920 392 V470" stroke-width="1.2"/>
+  </g>
+
+  <!-- mesas -->
+  <g fill="none" stroke="#17110F" stroke-width="2.4">
+    <ellipse cx="256" cy="606" rx="150" ry="44"/>
+    <path d="M256 650 V782"/><path d="M196 782 H316"/>
+    <ellipse cx="638" cy="648" rx="176" ry="50"/>
+    <path d="M638 698 V842"/><path d="M568 842 H708"/>
+    <ellipse cx="1020" cy="592" rx="140" ry="41"/>
+    <path d="M1020 633 V756"/><path d="M964 756 H1076"/>
+  </g>
+  <g fill="url(#hatchAd)" stroke="none" opacity=".85">
+    <ellipse cx="256" cy="606" rx="150" ry="44"/>
+    <ellipse cx="638" cy="648" rx="176" ry="50"/>
+    <ellipse cx="1020" cy="592" rx="140" ry="41"/>
+  </g>
+
+  <!-- servicio sobre las mesas -->
+  <g fill="none" stroke="#4A121B" stroke-width="2">
+    <circle cx="206" cy="600" r="26"/><circle cx="306" cy="600" r="26"/>
+    <path d="M172 578 V622M340 578 V622"/>
+    <circle cx="580" cy="642" r="29"/><circle cx="696" cy="642" r="29"/>
+    <path d="M638 616 v-38 l14 -22 h-28 l14 22" fill="#4A121B" fill-opacity=".12"/>
+    <circle cx="978" cy="588" r="24"/><circle cx="1062" cy="588" r="24"/>
+  </g>
+
+  <!-- lámparas colgantes -->
+  <g stroke="#17110F" stroke-width="2.2" fill="none">
+    <path d="M256 0 V214"/><path d="M638 0 V162"/><path d="M1020 0 V246"/>
+    <path d="M200 214 h112 l-30 46 h-52 z" fill="#4A121B" fill-opacity=".14"/>
+    <path d="M584 162 h108 l-28 44 h-52 z" fill="#4A121B" fill-opacity=".14"/>
+    <path d="M968 246 h104 l-27 42 h-50 z" fill="#4A121B" fill-opacity=".14"/>
+  </g>
+  <g fill="#E8A33D" opacity=".55">
+    <ellipse cx="256" cy="262" rx="34" ry="9"/>
+    <ellipse cx="638" cy="208" rx="33" ry="9"/>
+    <ellipse cx="1020" cy="290" rx="32" ry="8"/>
+  </g>
+
+  <rect x="18" y="18" width="1164" height="864" fill="none" stroke="#17110F" stroke-width="2" stroke-opacity=".5"/>
+</svg>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('consent', 'default', {
+    'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied',
+    'analytics_storage':'denied','personalization_storage':'denied',
+    'functionality_storage':'granted','security_storage':'granted','wait_for_update':500
+  });
+  gtag('set','ads_data_redaction', true);
+  gtag('set','url_passthrough', true);
+  try {
+    var _v = JSON.parse(localStorage.getItem('vera_consentimiento_v2') || 'null');
+    if (_v && _v.fecha && (Date.now() - _v.fecha) < 31104000000) {
+      gtag('consent','update',{
+        'ad_storage':_v.marketing?'granted':'denied','ad_user_data':_v.marketing?'granted':'denied',
+        'ad_personalization':_v.marketing?'granted':'denied','analytics_storage':_v.analitica?'granted':'denied',
+        'personalization_storage':_v.analitica?'granted':'denied'
+      });
+    }
+  } catch (e) {}
+</script>
+<title>Política de cookies · Vera, Madrid</title>
+<meta name="description" content="Qué cookies usa la web de Vera, para qué sirven, cuánto duran y cómo cambiar tu decisión en cualquier momento.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.veramadrid.es/cookies.html">
+<meta name="theme-color" content="#4A121B">
+<link rel="icon" href="assets/art/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,400..700&family=Faustina:ital,wght@0,300..800;1,300..700&display=swap">
+<link rel="stylesheet" href="assets/css/vera.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera" data-marca="si" data-desplazada="si">
+  <div class="cabecera__interior">
+    <a class="cabecera__marca" href="index.html">Vera</a>
+    <div class="cabecera__medio"></div>
+    <div class="cabecera__fin">
+      <a class="btn btn--solido" href="index.html#reservar">Reservar</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenido" class="seccion legal" data-surface="paper" style="padding-top: calc(var(--masthead-h) + 3rem)">
+  <div class="envoltorio">
+    <div class="cabecera-seccion">
+      <div class="cabecera-seccion__fila">
+        <h1 class="titulo-seccion">Política de cookies</h1>
+        <span class="dato">Rev. 2026-01</span>
+      </div>
+      <p class="cabecera-seccion__nota">Qué se guarda en tu navegador, quién lo pone y cómo quitarlo.</p>
+    </div>
+
+    <div class="prosa">
+      <h2>1. Qué es una cookie</h2>
+      <p>Una cookie es un archivo pequeño que una web guarda en tu navegador. Algunas son
+      imprescindibles para que la página funcione; otras sirven para medir cuánta gente la
+      visita o para medir la eficacia de la publicidad. Estas últimas <strong>sólo se instalan
+      si tú las autorizas</strong>.</p>
+
+      <h2>2. Cómo funciona el consentimiento en esta web</h2>
+      <p>Esta web implementa <strong>Google Consent Mode v2</strong>. En la práctica significa
+      que, antes de que cargue ningún script de terceros, los cuatro parámetros de consentimiento
+      (<code>ad_storage</code>, <code>ad_user_data</code>, <code>ad_personalization</code> y
+      <code>analytics_storage</code>) arrancan en estado <strong>denegado</strong>. Nada de
+      medición ni de publicidad puede escribir en tu navegador hasta que pulses «Aceptar todo»
+      o actives la categoría concreta en «Personalizar».</p>
+      <p>El aviso te ofrece «Aceptar todo» y «Rechazar todo» con la misma prominencia visual:
+      mismo tamaño, mismo color y mismo peso tipográfico. Rechazar cuesta exactamente lo mismo
+      que aceptar, que es lo que exige la AEPD.</p>
+
+      <h2>3. Cookies que utilizamos</h2>
+
+      <h3>3.1 Técnicas y necesarias (exentas de consentimiento)</h3>
+      <table>
+        <thead><tr><th scope="col">Nombre</th><th scope="col">Titular</th><th scope="col">Finalidad</th><th scope="col">Duración</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><code>vera_consentimiento_v2</code></td>
+            <td>Vera (propia)</td>
+            <td>Recuerda tu decisión sobre cookies para no volver a preguntarte en cada visita. Se guarda en <em>localStorage</em>, no se envía al servidor.</td>
+            <td>12 meses</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>No usamos ninguna otra cookie técnica: la web es estática y no tiene sesión de usuario.</p>
+
+      <h3>3.2 De medición (requieren tu consentimiento)</h3>
+      <table>
+        <thead><tr><th scope="col">Nombre</th><th scope="col">Titular</th><th scope="col">Finalidad</th><th scope="col">Duración</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><code>_ga</code>, <code>_ga_*</code></td>
+            <td>Google Ireland Ltd.</td>
+            <td>Distinguir visitantes de forma agregada y saber qué apartados de la ficha se leen.</td>
+            <td>24 meses</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><mark>[PENDIENTE: confirmar esta tabla cuando se instale GA4 o GTM. Si finalmente no
+      se instala medición, elimina este apartado y también la categoría «Medición» del aviso.]</mark></p>
+
+      <h3>3.3 De publicidad (requieren tu consentimiento)</h3>
+      <table>
+        <thead><tr><th scope="col">Nombre</th><th scope="col">Titular</th><th scope="col">Finalidad</th><th scope="col">Duración</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><code>_gcl_au</code></td>
+            <td>Google Ireland Ltd.</td>
+            <td>Medir si un anuncio ha terminado en una reserva.</td>
+            <td>90 días</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><mark>[PENDIENTE: confirmar cuando se active Google Ads. Si no se hace publicidad,
+      elimina este apartado y la categoría «Publicidad» del aviso.]</mark></p>
+
+      <h2>4. Cambiar o retirar tu decisión</h2>
+      <p>Puedes cambiar de opinión cuando quieras, sin coste y sin justificarte:</p>
+      <ul>
+        <li>Pulsa <button class="cookies__enlace" type="button" data-abrir-cookies style="padding:0;color:var(--oxblood)">Configurar cookies</button> aquí mismo o en el pie de cualquier página.</li>
+        <li>O borra los datos del sitio desde los ajustes de tu navegador: volveremos a preguntarte en la siguiente visita.</li>
+      </ul>
+      <p>Si rechazas todo, la web funciona exactamente igual. No se degrada ninguna
+      funcionalidad: ni la carta, ni el horario, ni el formulario de reserva.</p>
+
+      <h2>5. Mapas y contenido incrustado</h2>
+      <p>Esta web <strong>no incrusta el mapa de Google</strong> ni ningún reproductor de vídeo
+      de terceros. El plano de la sección «La visita» está dibujado por nosotros y no genera
+      ninguna petición externa ni ninguna cookie. Los enlaces a Google Maps se abren en una
+      pestaña nueva y sólo entonces se aplica la política de Google.</p>
+
+      <h2>6. Más información</h2>
+      <p>Sobre el tratamiento de tus datos personales, consulta la
+      <a href="privacidad.html">política de privacidad</a>. Cualquier duda, a
+      <a href="mailto:privacidad@veramadrid.es">privacidad@veramadrid.es</a>.</p>
+    </div>
+
+    <p class="sep-arriba"><a class="enlace" href="index.html">Volver a la ficha de Vera</a></p>
+  </div>
+</main>
+
+<footer class="pie" data-surface="oxblood-deep">
+  <div class="envoltorio">
+    <div class="colofon">
+      <span class="dato">Vera · Espíritu Santo, 24 · 28004 Madrid</span>
+      <span class="dato"><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <button class="cookies__enlace" type="button" data-abrir-cookies style="padding:0">Configurar cookies</button></span>
+      <span class="dato">&copy; 2026 Vera Restauración S.L.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="cookies" role="dialog" aria-modal="false" aria-labelledby="cookies-titulo" data-visible="no" data-detalle="no" aria-hidden="true">
+  <div class="cookies__interior">
+    <div class="cookies__texto">
+      <h2 id="cookies-titulo">Cookies</h2>
+      <p>Usamos cookies propias necesarias para que la web funcione, y nos gustaría usar cookies
+      de medición y de publicidad. Ninguna de estas últimas se activa hasta que lo autorices.</p>
+    </div>
+    <div class="cookies__acciones">
+      <button class="btn btn--par" type="button" data-consent="todo">Aceptar todo</button>
+      <button class="btn btn--par" type="button" data-consent="nada">Rechazar todo</button>
+      <p class="cookies__mas">
+        <button class="cookies__enlace" type="button" data-consent="detalle" aria-expanded="false" aria-controls="cookies-detalle">Personalizar</button>
+      </p>
+    </div>
+    <div class="cookies__detalle" id="cookies-detalle">
+      <div class="cookies__grupo">
+        <label class="interruptor"><input type="checkbox" checked disabled><span class="interruptor__pista" aria-hidden="true"></span><span class="interruptor__texto">Necesarias</span></label>
+        <p>Mantienen la sesión y recuerdan tu decisión sobre cookies. No se pueden desactivar.</p>
+      </div>
+      <div class="cookies__grupo">
+        <label class="interruptor" for="consent-analitica"><input type="checkbox" id="consent-analitica"><span class="interruptor__pista" aria-hidden="true"></span><span class="interruptor__texto">Medición</span></label>
+        <p>Nos dicen cuántas personas visitan la web y qué apartados leen, de forma agregada.</p>
+      </div>
+      <div class="cookies__grupo">
+        <label class="interruptor" for="consent-marketing"><input type="checkbox" id="consent-marketing"><span class="interruptor__pista" aria-hidden="true"></span><span class="interruptor__texto">Publicidad</span></label>
+        <p>Permiten medir si nuestros anuncios traen reservas.</p>
+      </div>
+      <p style="grid-column:1/-1"><button class="btn btn--fantasma" type="button" data-consent="guardar">Guardar mi selección</button></p>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/vera.js" defer></script>
+</body>
+</html>

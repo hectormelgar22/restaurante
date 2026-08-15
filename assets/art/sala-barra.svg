@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200" role="img" aria-label="Grabado de la barra de Vera: estantería de botellas, taburetes y tirador.">
+  <title>La barra</title>
+  <defs>
+    <pattern id="hatchB" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+      <line x1="0" y1="0.5" x2="7" y2="0.5" stroke="#1E3A2F" stroke-width="1" stroke-opacity=".3"/>
+    </pattern>
+    <pattern id="hatchBd" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+      <line x1="0" y1="0.5" x2="4" y2="0.5" stroke="#1E3A2F" stroke-width="1" stroke-opacity=".55"/>
+    </pattern>
+  </defs>
+
+  <rect width="900" height="1200" fill="#F4EDE2"/>
+  <rect y="0" width="900" height="620" fill="url(#hatchB)"/>
+
+  <!-- estantería -->
+  <g fill="none" stroke="#17110F" stroke-width="2.6">
+    <path d="M70 96 H830M70 300 H830M70 504 H830"/>
+    <path d="M70 96 V620M830 96 V620"/>
+  </g>
+
+  <!-- botellas, dos baldas -->
+  <g stroke="#17110F" stroke-width="2" fill="#4A121B" fill-opacity=".16">
+    <path d="M120 300 v-96 q0-16 12-24 v-32 h26 v32 q12 8 12 24 v96 z"/>
+    <path d="M196 300 v-78 q0-14 11-22 v-40 h24 v40 q11 8 11 22 v78 z"/>
+    <path d="M268 300 v-110 q0-18 13-26 v-26 h27 v26 q13 8 13 26 v110 z"/>
+    <path d="M346 300 v-70 q0-13 10-20 v-44 h23 v44 q10 7 10 20 v70 z"/>
+    <path d="M420 300 v-100 q0-16 12-24 v-30 h25 v30 q12 8 12 24 v100 z"/>
+    <path d="M498 300 v-84 q0-14 11-21 v-38 h24 v38 q11 7 11 21 v84 z"/>
+    <path d="M572 300 v-114 q0-18 13-26 v-24 h27 v24 q13 8 13 26 v114 z"/>
+    <path d="M652 300 v-74 q0-13 11-20 v-42 h24 v42 q11 7 11 20 v74 z"/>
+    <path d="M728 300 v-98 q0-16 12-24 v-28 h25 v28 q12 8 12 24 v98 z"/>
+  </g>
+  <g stroke="#17110F" stroke-width="2" fill="#1E3A2F" fill-opacity=".16">
+    <path d="M132 504 v-92 q0-15 12-23 v-34 h25 v34 q12 8 12 23 v92 z"/>
+    <path d="M212 504 v-112 q0-18 13-26 v-22 h26 v22 q13 8 13 26 v112 z"/>
+    <path d="M292 504 v-76 q0-13 11-20 v-40 h23 v40 q11 7 11 20 v76 z"/>
+    <path d="M368 504 v-104 q0-17 12-25 v-26 h26 v26 q12 8 12 25 v104 z"/>
+    <path d="M448 504 v-86 q0-14 11-22 v-36 h24 v36 q11 8 11 22 v86 z"/>
+    <path d="M526 504 v-118 q0-19 13-27 v-20 h27 v20 q13 8 13 27 v118 z"/>
+    <path d="M608 504 v-72 q0-13 11-20 v-44 h23 v44 q11 7 11 20 v72 z"/>
+    <path d="M684 504 v-100 q0-16 12-24 v-28 h26 v28 q12 8 12 24 v100 z"/>
+  </g>
+
+  <!-- copas colgadas -->
+  <g fill="none" stroke="#17110F" stroke-width="1.8">
+    <path d="M140 504 v54 a26 26 0 0 0 52 0 v-54"/><path d="M166 612 v-54"/><path d="M144 612 h44"/>
+    <path d="M240 504 v48 a24 24 0 0 0 48 0 v-48"/><path d="M264 600 v-48"/><path d="M244 600 h40"/>
+    <path d="M338 504 v56 a27 27 0 0 0 54 0 v-56"/><path d="M365 616 v-56"/><path d="M343 616 h44"/>
+  </g>
+
+  <!-- mostrador -->
+  <g stroke="#17110F" stroke-width="3" fill="none">
+    <path d="M0 700 H900"/>
+    <path d="M0 700 V742 H900 V700"/>
+    <path d="M0 742 H900"/>
+  </g>
+  <rect y="742" width="900" height="150" fill="url(#hatchBd)"/>
+  <g stroke="#17110F" stroke-width="2" fill="none"><path d="M0 892 H900"/></g>
+
+  <!-- tirador y platos en barra -->
+  <g fill="none" stroke="#4A121B" stroke-width="2.6">
+    <path d="M742 700 v-92 h34 v52 q0 22 -22 26"/>
+    <circle cx="700" cy="678" r="14"/>
+  </g>
+  <g fill="none" stroke="#17110F" stroke-width="2">
+    <ellipse cx="196" cy="682" rx="52" ry="15"/>
+    <ellipse cx="330" cy="686" rx="40" ry="12"/>
+    <path d="M430 700 v-46 l12 -18 h-26 l14 18"/>
+  </g>
+
+  <!-- taburetes -->
+  <g fill="none" stroke="#17110F" stroke-width="2.6">
+    <ellipse cx="200" cy="940" rx="66" ry="18"/><path d="M200 958 V1116"/><path d="M146 1116 H254"/><path d="M156 1046 H244"/>
+    <ellipse cx="470" cy="972" rx="70" ry="19"/><path d="M470 991 V1152"/><path d="M412 1152 H528"/><path d="M424 1080 H516"/>
+    <ellipse cx="740" cy="936" rx="64" ry="17"/><path d="M740 953 V1108"/><path d="M688 1108 H792"/><path d="M698 1040 H782"/>
+  </g>
+
+  <rect x="18" y="18" width="864" height="1164" fill="none" stroke="#17110F" stroke-width="2" stroke-opacity=".5"/>
+</svg>

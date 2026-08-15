@@ -1,0 +1,6 @@
+# Capturas de la ronda de inspección de diseño (impeccable) — artefactos locales, no parte del sitio
+.impeccable/
+
+# Sistema
+Thumbs.db
+.DS_Store

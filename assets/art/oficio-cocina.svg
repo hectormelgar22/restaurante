@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Grabado del oficio de cocina: sartén de hierro con su mango, cuchillo cebollero y un manojo de hierbas atado.">
+  <title>Cocina</title>
+  <defs>
+    <pattern id="hk" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0.5" x2="6" y2="0.5" stroke="#4A121B" stroke-width="1" stroke-opacity=".42"/>
+    </pattern>
+    <pattern id="hk2" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0.5" x2="4" y2="0.5" stroke="#4A121B" stroke-width="1" stroke-opacity=".62"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="#F4EDE2"/>
+  <rect width="800" height="1000" fill="url(#hk)" opacity=".3"/>
+  <rect x="46" y="46" width="708" height="908" fill="#F4EDE2" stroke="#17110F" stroke-width="2.6"/>
+
+  <!-- cuchillo cebollero, en diagonal sobre la tabla -->
+  <g stroke="#17110F" stroke-width="3.2" stroke-linejoin="round">
+    <!-- hoja -->
+    <path d="M132 214 L470 262 q26 4 26 24 q0 22 -30 26 L150 344 q-22 2 -24 -20 l-6 -88 q-2 -24 12 -22 z"
+          fill="#F4EDE2"/>
+    <path d="M150 268 L470 288" stroke-width="1.8" stroke-opacity=".5" fill="none"/>
+    <!-- virola -->
+    <path d="M496 262 h32 v54 h-32 z" fill="#4A121B" fill-opacity=".45"/>
+    <!-- mango -->
+    <path d="M528 264 h116 q22 0 22 24 v6 q0 24 -22 24 h-116 z" fill="#4A121B" fill-opacity=".22"/>
+    <circle cx="566" cy="290" r="6" fill="#17110F"/>
+    <circle cx="614" cy="290" r="6" fill="#17110F"/>
+  </g>
+
+  <!-- sartén de hierro vista en escorzo -->
+  <g stroke="#17110F" stroke-width="3.4" fill="none">
+    <ellipse cx="326" cy="614" rx="196" ry="130"/>
+    <ellipse cx="326" cy="614" rx="158" ry="99" stroke-width="2"/>
+    <!-- mango recto y ancho, con su remache -->
+    <path d="M508 556 l186 -66 q22 -8 30 14 q8 22 -14 30 l-186 66 z" fill="#4A121B" fill-opacity=".22"/>
+    <circle cx="690" cy="512" r="8" fill="#17110F"/>
+  </g>
+  <ellipse cx="326" cy="614" rx="158" ry="99" fill="url(#hk2)" opacity=".75"/>
+  <!-- lo que se está haciendo dentro -->
+  <g stroke="#4A121B" stroke-width="3" fill="#4A121B" fill-opacity=".26">
+    <ellipse cx="272" cy="600" rx="52" ry="30"/>
+    <ellipse cx="378" cy="638" rx="42" ry="25"/>
+  </g>
+
+  <!-- manojo de hierbas atado -->
+  <g stroke="#1E3A2F" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M188 916 q-6 -122 74 -178"/>
+    <path d="M232 916 q4 -110 62 -156"/>
+    <path d="M276 916 q14 -96 62 -134"/>
+    <path d="M262 738 q40 -16 52 -54 M244 796 q42 -8 58 -44 M226 852 q40 -4 54 -36"/>
+    <path d="M294 760 q34 -20 40 -56 M280 818 q36 -14 46 -46"/>
+  </g>
+  <path d="M172 902 h124" stroke="#4A121B" stroke-width="9" stroke-linecap="round"/>
+  <path d="M172 918 h124" stroke="#4A121B" stroke-width="9" stroke-linecap="round"/>
+</svg>

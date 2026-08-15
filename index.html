@@ -1,0 +1,1726 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- ============================================================
+     GOOGLE CONSENT MODE v2 — estado por defecto DENEGADO.
+     Va lo primero del <head>: antes de cualquier etiqueta, medidor
+     o script de terceros, para que ninguno pueda escribir sin permiso.
+     ============================================================ -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+
+  gtag('consent', 'default', {
+    'ad_storage':              'denied',
+    'ad_user_data':            'denied',
+    'ad_personalization':      'denied',
+    'analytics_storage':       'denied',
+    'personalization_storage': 'denied',
+    'functionality_storage':   'granted',
+    'security_storage':        'granted',
+    'wait_for_update': 500
+  });
+
+  gtag('set', 'ads_data_redaction', true);
+  gtag('set', 'url_passthrough', true);
+
+  /* Rehidratación temprana: si esta persona ya decidió en una visita
+     anterior, se aplica su decisión antes de que cargue nada más. */
+  try {
+    var _v = JSON.parse(localStorage.getItem('vera_consentimiento_v2') || 'null');
+    if (_v && _v.fecha && (Date.now() - _v.fecha) < 31104000000) {
+      gtag('consent', 'update', {
+        'ad_storage':              _v.marketing ? 'granted' : 'denied',
+        'ad_user_data':            _v.marketing ? 'granted' : 'denied',
+        'ad_personalization':      _v.marketing ? 'granted' : 'denied',
+        'analytics_storage':       _v.analitica ? 'granted' : 'denied',
+        'personalization_storage': _v.analitica ? 'granted' : 'denied'
+      });
+    }
+  } catch (e) { /* modo privado: se queda en denied, que es lo correcto */ }
+</script>
+<!-- PENDIENTE DEL CLIENTE: pegar aquí el snippet de Google Tag Manager o GA4.
+     Con Consent Mode v2 ya declarado arriba, se puede cargar sin bloquearlo:
+     respetará el estado denied hasta que la persona acepte. -->
+
+<title>Vera · Bistró de barrio en Malasaña, Madrid — carta, vinos naturales y reservas</title>
+<meta name="description" content="Vera es un bistró de barrio en Malasaña: cocina de mercado hecha en serio, 90 vinos naturales y mantel de papel. Carta, precios, horarios y reserva directa. Menú del día 21 €.">
+<link rel="canonical" href="https://www.veramadrid.es/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#4A121B">
+<meta name="format-detection" content="telephone=yes">
+<meta name="geo.region" content="ES-MD">
+<meta name="geo.placename" content="Madrid">
+<meta name="geo.position" content="40.4265;-3.7036">
+<meta name="ICBM" content="40.4265, -3.7036">
+
+<!-- Social graph: previsualización seria y verificable al compartir -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Vera">
+<meta property="og:title" content="Vera · Bistró de barrio en Malasaña, Madrid">
+<meta property="og:description" content="Cocina de mercado hecha en serio, 90 vinos naturales y mantel de papel. Carta, precios y reserva directa en Malasaña.">
+<meta property="og:url" content="https://www.veramadrid.es/">
+<!-- PENDIENTE DEL CLIENTE: og:image debe ser JPG o PNG de 1200×630. No puede ser SVG. -->
+<meta property="og:image" content="https://www.veramadrid.es/assets/img/og-vera.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El comedor de Vera con las mesas puestas y las lámparas encendidas.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vera · Bistró de barrio en Malasaña, Madrid">
+<meta name="twitter:description" content="Cocina de mercado hecha en serio, 90 vinos naturales y mantel de papel. Reserva directa.">
+<meta name="twitter:image" content="https://www.veramadrid.es/assets/img/og-vera.jpg">
+
+<link rel="icon" href="assets/art/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/art/favicon.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,400..700&family=Faustina:ital,wght@0,300..800;1,300..700&display=swap">
+<link rel="stylesheet" href="assets/css/vera.css">
+
+<!-- ============================================================
+     DATOS ESTRUCTURADOS — Restaurant (tipo específico, no LocalBusiness)
+     ============================================================ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "@id": "https://www.veramadrid.es/#restaurante",
+  "name": "Vera",
+  "alternateName": "Vera Madrid",
+  "description": "Bistró contemporáneo de barrio en Malasaña, Madrid. Cocina española de mercado, producto de temporada y una bodega de 90 referencias centrada en vinos naturales de pequeños productores.",
+  "url": "https://www.veramadrid.es/",
+  "telephone": "+34910000000",
+  "email": "reservas@veramadrid.es",
+  "priceRange": "€€",
+  "currenciesAccepted": "EUR",
+  "paymentAccepted": "Efectivo, Tarjeta de crédito, Tarjeta de débito, Apple Pay, Google Pay",
+  "image": [
+    "https://www.veramadrid.es/assets/img/og-vera.jpg"
+  ],
+  "logo": "https://www.veramadrid.es/assets/art/favicon.svg",
+  "slogan": "Cocina de barrio hecha en serio.",
+  "foundingDate": "2019",
+  "servesCuisine": [
+    "Bistró contemporáneo",
+    "Cocina española de mercado",
+    "Cocina mediterránea"
+  ],
+  "knowsAbout": [
+    "Cocina de mercado de temporada",
+    "Vinos naturales y de baja intervención",
+    "Vinos de Madrid y Sierra de Gredos",
+    "Arroces melosos",
+    "Pescado de lonja del Cantábrico",
+    "Carne de vaca madurada",
+    "Menús para grupos y comidas de trabajo",
+    "Menús adaptados a alergias e intolerancias",
+    "Cocina vegetariana de temporada"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Calle del Espíritu Santo, 24",
+    "addressLocality": "Madrid",
+    "addressRegion": "Comunidad de Madrid",
+    "postalCode": "28004",
+    "addressCountry": "ES"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 40.4265,
+    "longitude": -3.7036
+  },
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=40.4265,-3.7036",
+  "areaServed": [
+    { "@type": "City", "name": "Madrid" },
+    { "@type": "Place", "name": "Malasaña" },
+    { "@type": "Place", "name": "Universidad, Centro, Madrid" }
+  ],
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Tuesday", "Wednesday", "Thursday"],
+      "opens": "13:30", "closes": "16:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Tuesday", "Wednesday", "Thursday"],
+      "opens": "20:00", "closes": "23:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Friday", "Saturday"],
+      "opens": "13:30", "closes": "16:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Friday", "Saturday"],
+      "opens": "20:00", "closes": "00:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Sunday",
+      "opens": "13:30", "closes": "16:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Monday",
+      "opens": "00:00", "closes": "00:00"
+    }
+  ],
+  "acceptsReservations": "https://www.veramadrid.es/#reservar",
+  "potentialAction": {
+    "@type": "ReserveAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://www.veramadrid.es/#reservar",
+      "inLanguage": "es-ES",
+      "actionPlatform": [
+        "http://schema.org/DesktopWebPlatform",
+        "http://schema.org/MobileWebPlatform"
+      ]
+    },
+    "result": { "@type": "FoodEstablishmentReservation", "name": "Reserva de mesa en Vera" }
+  },
+  "amenityFeature": [
+    { "@type": "LocationFeatureSpecification", "name": "Terraza", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Acceso sin escalones", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Aseo adaptado", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Opciones vegetarianas", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Opciones sin gluten", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Admite perros", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Wi-Fi", "value": true }
+  ],
+  "publicAccess": true,
+  "smokingAllowed": false,
+  "maximumAttendeeCapacity": 42,
+  "hasMenu": {
+    "@type": "Menu",
+    "name": "Carta de Vera",
+    "inLanguage": "es-ES",
+    "hasMenuSection": [
+      {
+        "@type": "MenuSection",
+        "name": "Para empezar",
+        "hasMenuItem": [
+          { "@type": "MenuItem", "name": "Tomate de Barbastro, anchoa del Cantábrico y albahaca", "offers": { "@type": "Offer", "price": "14.00", "priceCurrency": "EUR" }, "suitableForDiet": "https://schema.org/GlutenFreeDiet" },
+          { "@type": "MenuItem", "name": "Croquetas de jamón ibérico", "offers": { "@type": "Offer", "price": "11.00", "priceCurrency": "EUR" } },
+          { "@type": "MenuItem", "name": "Steak tartar de vaca vieja, mostaza antigua y patata soufflé", "offers": { "@type": "Offer", "price": "19.00", "priceCurrency": "EUR" } },
+          { "@type": "MenuItem", "name": "Alcachofas confitadas, papada ibérica y avellana", "offers": { "@type": "Offer", "price": "15.00", "priceCurrency": "EUR" }, "suitableForDiet": "https://schema.org/GlutenFreeDiet" },
+          { "@type": "MenuItem", "name": "Ensaladilla de bonito y encurtidos de la casa", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "EUR" } },
+          { "@type": "MenuItem", "name": "Burrata de Puglia, higos y aceite de Baena", "offers": { "@type": "Offer", "price": "16.00", "priceCurrency": "EUR" }, "suitableForDiet": "https://schema.org/VegetarianDiet" }
+        ]
+      },
+      {
+        "@type": "MenuSection",
+        "name": "Principales",
+        "hasMenuItem": [
+          { "@type": "MenuItem", "name": "Lubina salvaje a la brasa, hinojo y beurre blanc de txakoli", "offers": { "@type": "Offer", "price": "26.00", "priceCurrency": "EUR" } },
+          { "@type": "MenuItem", "name": "Arroz meloso de carabinero y azafrán", "offers": { "@type": "Offer", "price": "24.00", "priceCurrency": "EUR" }, "suitableForDiet": "https://schema.org/GlutenFreeDiet" },
+          { "@type": "MenuItem", "name": "Presa ibérica de bellota, puré ahumado y pimientos de cristal", "offers": { "@type": "Offer", "price": "23.00", "priceCurrency": "EUR" }, "suitableForDiet": "https://schema.org/GlutenFreeDiet" },
+          { "@type": "MenuItem", "name": "Merluza de pincho al pilpil de sus espinas", "offers": { "@type": "Offer", "price": "25.00", "priceCurrency": "EUR" }, "suitableForDiet": "https://schema.org/GlutenFreeDiet" },
+          { "@type": "MenuItem", "name": "Canelón de pollo de corral y trufa de verano", "offers": { "@type": "Offer", "price": "19.00", "priceCurrency": "EUR" } },
+          { "@type": "MenuItem", "name": "Coliflor asada entera, tahini y granada", "offers": { "@type": "Offer", "price": "17.00", "priceCurrency": "EUR" }, "suitableForDiet": "https://schema.org/VeganDiet" }
+        ]
+      },
+      {
+        "@type": "MenuSection",
+        "name": "Postres",
+        "hasMenuItem": [
+          { "@type": "MenuItem", "name": "Torrija caramelizada de brioche y helado de leche merengada", "offers": { "@type": "Offer", "price": "8.00", "priceCurrency": "EUR" } },
+          { "@type": "MenuItem", "name": "Tarta de queso de La Vera, curada ocho semanas", "offers": { "@type": "Offer", "price": "9.00", "priceCurrency": "EUR" }, "suitableForDiet": "https://schema.org/VegetarianDiet" },
+          { "@type": "MenuItem", "name": "Sorbete de limón y albahaca", "offers": { "@type": "Offer", "price": "7.00", "priceCurrency": "EUR" }, "suitableForDiet": "https://schema.org/VeganDiet" }
+        ]
+      },
+      {
+        "@type": "MenuSection",
+        "name": "Menús",
+        "hasMenuItem": [
+          { "@type": "MenuItem", "name": "Menú del día (martes a viernes, mediodía)", "description": "Entrante, principal, postre, pan y bebida.", "offers": { "@type": "Offer", "price": "21.00", "priceCurrency": "EUR" } },
+          { "@type": "MenuItem", "name": "Menú Vera (noches, mesa completa)", "description": "Seis pases para compartir, elegidos por cocina con el mercado del día.", "offers": { "@type": "Offer", "price": "48.00", "priceCurrency": "EUR" } }
+        ]
+      }
+    ]
+  }
+}
+</script>
+<!-- NOTA SOBRE EL JSON-LD DE ARRIBA: no se ha incluido "aggregateRating" ni "review".
+     Los testimonios de la sección 07 son provisionales e inventados; declararlos como
+     reseñas reales en datos estructurados sería una afirmación falsa ante Google y ante
+     quien lea el resultado. En cuanto haya reseñas verificables, se añaden ahí.
+     Instrucciones en README.md § Testimonios. -->
+</head>
+
+<body>
+
+<!-- =========================================================================
+CONTRATO DE DIRECCIÓN · VERA · semilla f9006cae
+
+THESIS: Vera publica su propia ficha de guía gastronómica —el formato que esta
+audiencia ya lee cuando decide dónde comer— y responde qué, cuánto y cuándo en
+el primer pliegue. Rechaza el héroe fotográfico oscuro con wordmark serif
+centrado y botón outline que envuelve a toda la categoría.
+
+OWN-WORLD: Fondo burdeos impreso; la ficha en papel hueso a sangre de márgenes.
+Archivo variable (eje de anchura: expandida para el logotipo, condensada para
+los datos) con Faustina para la lectura. Reglas, no tarjetas. Azafrán reservado
+para el estado vivo y la acción primaria. Grabados de línea, nunca stock.
+
+STORY: La visitante entiende en cinco segundos qué es Vera, cuánto cuesta y si
+está abierta; cree en ella porque los datos son específicos y verificables;
+y reserva sin volver a subir.
+
+FIRST VIEWPORT: La ficha en papel ocupa el ancho completo sobre burdeos.
+Cabecera de registro con la dirección 01 y el barrio; VERA a escala de cartel
+en burdeos; veredicto en cursiva; banda de seis símbolos con sus valores; y el
+bloque de acción azafrán a ancho completo. Debajo, la entrada 02 asomando.
+
+FORM: La página de guía gastronómica — candidato 7 de la lista ordenada por
+resonancia; asignado por la tirada. Semilla f9006cae.
+
+FINISH: unreviewed and undocumented is unfinished; this build ends with the
+finish review, the verdict, and DESIGN.md
+========================================================================== -->
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<!-- Iconografía propia: un solo grosor de trazo en todo el sitio -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-olla" viewBox="0 0 24 24"><path d="M3.5 9.5h17v5a4.5 4.5 0 0 1-4.5 4.5H8a4.5 4.5 0 0 1-4.5-4.5z"/><path d="M1.5 11v2.5M22.5 11v2.5"/><path d="M8.5 6.5c0-1.5 1.5-1.5 1.5-3M13.5 6.5c0-1.5 1.5-1.5 1.5-3"/></symbol>
+    <symbol id="i-euro" viewBox="0 0 24 24"><path d="M17 6.8A6.6 6.6 0 0 0 12.6 5C9 5 6.4 8.1 6.4 12s2.6 7 6.2 7A6.6 6.6 0 0 0 17 17.2"/><path d="M4 10.4h8M4 13.6h8"/></symbol>
+    <symbol id="i-silla" viewBox="0 0 24 24"><path d="M6 3.5h12v9H6z"/><path d="M4 12.5h16"/><path d="M7 12.5v8M17 12.5v8"/><path d="M7 17h10"/></symbol>
+    <symbol id="i-botella" viewBox="0 0 24 24"><path d="M10 2.5h4v3.2c0 1 .6 1.4 1.2 2 .8.8 1.3 1.8 1.3 3v10.8h-9V10.7c0-1.2.5-2.2 1.3-3 .6-.6 1.2-1 1.2-2z"/><path d="M7.5 12.5h9"/></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.2 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10.3" r="2.6"/></symbol>
+    <symbol id="i-telefono" viewBox="0 0 24 24"><path d="M6.2 3.5h3.1l1.6 4-2 1.4a11.6 11.6 0 0 0 5.6 5.6l1.4-2 4 1.6v3.1c0 1.1-.9 2-2 1.9C10.5 18.6 5.4 13.5 4.3 5.5a1.9 1.9 0 0 1 1.9-2z"/></symbol>
+    <symbol id="i-correo" viewBox="0 0 24 24"><path d="M3 5.5h18v13H3z"/><path d="m3 6.5 9 6.5 9-6.5"/></symbol>
+    <symbol id="i-metro" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M7.5 15.5V8.5L12 13l4.5-4.5v7"/></symbol>
+    <symbol id="i-accesible" viewBox="0 0 24 24"><circle cx="12.4" cy="4.4" r="1.9"/><path d="M8 8.2h8.6"/><path d="M12.4 8.2v5.4h4.2l2.4 6"/><path d="M12.4 13.6a4.7 4.7 0 1 0 3.7 7.5"/></symbol>
+    <symbol id="i-grupo" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M16.2 5.2a3.2 3.2 0 0 1 0 5.9"/><path d="M17.6 14.4A6.2 6.2 0 0 1 21.2 20"/></symbol>
+    <symbol id="i-hoja" viewBox="0 0 24 24"><path d="M20 4c0 9-5.4 13.5-11 13.5-2.2 0-4-1.3-4-3.6C5 8.2 12 4 20 4z"/><path d="M4.5 20c2-4.4 5-7.4 9.5-9.5"/></symbol>
+    <symbol id="i-candado" viewBox="0 0 24 24"><path d="M5.5 10.5h13v9.5h-13z"/><path d="M8.2 10.5V7.6a3.8 3.8 0 0 1 7.6 0v2.9"/><path d="M12 14v3"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3.5 22 20H2z"/><path d="M12 9.5v4.4M12 16.8v.6"/></symbol>
+    <symbol id="i-perro" viewBox="0 0 24 24"><path d="M4 6.5 6.8 4v4.6"/><path d="M20 6.5 17.2 4v4.6"/><path d="M6.8 8.6C6.8 12 8 14.5 8 17v3h8v-3c0-2.5 1.2-5 1.2-8.4"/><path d="M10.6 12.2h.01M13.4 12.2h.01"/><path d="M11 15.2h2"/></symbol>
+    <symbol id="i-flecha-abajo" viewBox="0 0 24 24"><path d="M12 4.5v15"/><path d="m5.5 13 6.5 6.5L18.5 13"/></symbol>
+    <symbol id="i-flecha-derecha" viewBox="0 0 24 24"><path d="M4.5 12h15"/><path d="m13 5.5 6.5 6.5L13 18.5"/></symbol>
+    <symbol id="i-girar" viewBox="0 0 24 24"><path d="M12 3.4a8.6 8.6 0 1 1-8.6 8.6" /></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+    <symbol id="i-indice" viewBox="0 0 24 24"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h11"/></symbol>
+    <symbol id="i-libro" viewBox="0 0 24 24"><path d="M3.5 4.5h6.2c1.3 0 2.3 1 2.3 2.3v12.7c0-1-.8-1.8-1.8-1.8H3.5z"/><path d="M20.5 4.5h-6.2c-1.3 0-2.3 1-2.3 2.3v12.7c0-1 .8-1.8 1.8-1.8h6.7z"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============================== CABECERA ============================== -->
+<header class="cabecera" data-marca="no" data-desplazada="no">
+  <div class="cabecera__interior">
+    <a class="cabecera__marca" href="#ficha">Vera</a>
+
+    <div class="cabecera__medio">
+      <nav class="indice" aria-label="Índice de la ficha">
+        <ul class="indice__lista">
+          <li><a class="indice__enlace" href="#ficha"   data-direccion><span class="indice__num">01</span> Ficha</a></li>
+          <li><a class="indice__enlace" href="#casa"    data-direccion><span class="indice__num">02</span> La casa</a></li>
+          <li><a class="indice__enlace" href="#carta"   data-direccion><span class="indice__num">03</span> Carta</a></li>
+          <li><a class="indice__enlace" href="#bodega"  data-direccion><span class="indice__num">04</span> Bodega</a></li>
+          <li><a class="indice__enlace" href="#sala"    data-direccion><span class="indice__num">05</span> Sala</a></li>
+          <li><a class="indice__enlace" href="#equipo"  data-direccion><span class="indice__num">06</span> Equipo</a></li>
+          <li><a class="indice__enlace" href="#voces"   data-direccion><span class="indice__num">07</span> Voces</a></li>
+          <li><a class="indice__enlace" href="#visita"  data-direccion><span class="indice__num">08</span> Visita</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="cabecera__fin">
+      <p class="estado" data-estado-vera data-abierto="no">
+        <span class="estado__punto" aria-hidden="true"></span>
+        <span data-estado-texto>Consulta el horario</span>
+        <span class="estado__corto" data-estado-corto>Horario</span>
+      </p>
+      <a class="btn btn--solido" href="#reservar">Reservar</a>
+      <button class="cabecera__conmutador" type="button" aria-label="Índice de la ficha"
+              aria-expanded="false" aria-controls="panel-indice">
+        <svg class="icono icono--pequeno" aria-hidden="true"><use href="#i-indice"></use></svg>
+        <span class="conmutador__texto">Índice</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="panel-indice" id="panel-indice" data-abierto="no">
+  <nav aria-label="Índice de la ficha, versión móvil">
+    <ul class="panel-indice__lista">
+      <li><a class="panel-indice__enlace" href="#ficha"  data-direccion><span class="panel-indice__num">01</span> La ficha</a></li>
+      <li><a class="panel-indice__enlace" href="#casa"   data-direccion><span class="panel-indice__num">02</span> La casa</a></li>
+      <li><a class="panel-indice__enlace" href="#carta"  data-direccion><span class="panel-indice__num">03</span> La carta</a></li>
+      <li><a class="panel-indice__enlace" href="#bodega" data-direccion><span class="panel-indice__num">04</span> La bodega</a></li>
+      <li><a class="panel-indice__enlace" href="#sala"   data-direccion><span class="panel-indice__num">05</span> La sala</a></li>
+      <li><a class="panel-indice__enlace" href="#equipo" data-direccion><span class="panel-indice__num">06</span> El equipo</a></li>
+      <li><a class="panel-indice__enlace" href="#voces"  data-direccion><span class="panel-indice__num">07</span> Voces</a></li>
+      <li><a class="panel-indice__enlace" href="#visita" data-direccion><span class="panel-indice__num">08</span> La visita</a></li>
+      <li><a class="panel-indice__enlace" href="#reservar" data-direccion><span class="panel-indice__num">09</span> Reservar</a></li>
+    </ul>
+  </nav>
+  <div class="panel-indice__pie">
+    <p class="dato">Teclea el número de una entrada para saltar a ella.</p>
+    <a class="btn btn--solido btn--bloque" href="tel:+34910000000">Llamar · 910 00 00 00</a>
+  </div>
+</div>
+
+<main id="contenido">
+
+<!-- ========================= 01 · LA FICHA ========================= -->
+<section class="portada" id="ficha" data-numero="01" aria-labelledby="titulo-ficha">
+  <div class="envoltorio">
+
+    <article class="ficha">
+      <!-- Cabecera de registro: la dirección de la entrada y su localidad -->
+      <div class="ficha__encabezado">
+        <p class="dato pase" style="--i:0">Ficha 01 · Edición 2026</p>
+        <p class="dato pase" style="--i:0">Madrid · Malasaña</p>
+      </div>
+      <hr class="regla regla--gruesa pase pase--regla" style="--i:0">
+
+      <h1 class="ficha__nombre" id="titulo-ficha">
+        <span class="logotipo" data-logotipo-portada>Vera</span>
+        <span class="oculto-visual"> — bistró contemporáneo de barrio en Malasaña, Madrid</span>
+      </h1>
+
+      <div class="ficha__legal">
+        <span class="dato pase" style="--i:1">Bistró contemporáneo</span>
+        <span class="dato pase" style="--i:1">Abierto desde 2019</span>
+        <span class="dato pase" style="--i:1">Espíritu Santo, 24</span>
+      </div>
+      <hr class="regla regla--fina pase pase--regla" style="--i:1">
+
+      <div class="ficha__cuerpo">
+        <div>
+          <p class="veredicto ficha__veredicto pase" style="--i:2">
+            Cocina de barrio hecha en serio: producto de mercado, brasa y arroz,
+            noventa vinos que no vas a encontrar en el supermercado y
+            <b>mantel de papel</b>. Se viene a comer bien, no a comportarse bien.
+          </p>
+
+          <ul class="simbolos">
+            <li class="simbolo pase" style="--i:3">
+              <svg class="icono simbolo__icono" aria-hidden="true"><use href="#i-olla"></use></svg>
+              <span class="simbolo__valor">Mercado</span>
+              <span class="dato simbolo__clave">Cocina</span>
+            </li>
+            <li class="simbolo pase" style="--i:4">
+              <svg class="icono simbolo__icono" aria-hidden="true"><use href="#i-euro"></use></svg>
+              <span class="simbolo__valor">38&nbsp;€</span>
+              <span class="dato simbolo__clave">Ticket medio</span>
+            </li>
+            <li class="simbolo pase" style="--i:5">
+              <svg class="icono simbolo__icono" aria-hidden="true"><use href="#i-silla"></use></svg>
+              <span class="simbolo__valor">42</span>
+              <span class="dato simbolo__clave">Cubiertos</span>
+            </li>
+            <li class="simbolo pase" style="--i:6">
+              <svg class="icono simbolo__icono" aria-hidden="true"><use href="#i-botella"></use></svg>
+              <span class="simbolo__valor">90</span>
+              <span class="dato simbolo__clave">Referencias</span>
+            </li>
+            <li class="simbolo pase" style="--i:7">
+              <svg class="icono simbolo__icono" aria-hidden="true"><use href="#i-reloj"></use></svg>
+              <span class="simbolo__valor">Mar&ndash;dom</span>
+              <span class="dato simbolo__clave">Servicio</span>
+            </li>
+            <li class="simbolo pase" style="--i:8">
+              <svg class="icono simbolo__icono" aria-hidden="true"><use href="#i-metro"></use></svg>
+              <span class="simbolo__valor">Tribunal</span>
+              <span class="dato simbolo__clave">Metro L1</span>
+            </li>
+          </ul>
+
+          <p class="estado estado--tinta pase sep-arriba-corta" style="--i:9" data-estado-vera data-abierto="no">
+            <span class="estado__punto" aria-hidden="true"></span>
+            <span data-estado-texto>Consulta el horario</span>
+          </p>
+
+          <div class="ficha__acciones">
+            <a class="btn btn--solido btn--grande pase" style="--i:10" href="#reservar">Reservar mesa</a>
+            <a class="btn btn--fantasma btn--grande pase" style="--i:10" href="#carta">Ver la carta</a>
+          </div>
+        </div>
+
+        <figure class="ficha__lamina pase--placa">
+          <!-- Encima del pliegue: se carga de inmediato, sin lazy.
+               SUSTITUCIÓN: ver README.md § Fotografía. -->
+          <img src="assets/art/sala-mesa.svg" width="1000" height="1000"
+               decoding="async" fetchpriority="low"
+               alt="Grabado cenital de una mesa de Vera puesta sobre mantel de papel: plato, cubiertos, copa y panera.">
+          <figcaption class="ficha__pie-lamina">
+            <span class="dato">Lám. I · Mesa 07</span>
+            <span class="dato">Mantel de papel</span>
+          </figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <a class="avance" href="#casa">
+      <span class="dato avance__num">02</span>
+      <span class="avance__texto">La casa — quién cocina, de dónde viene el producto</span>
+      <svg class="icono avance__flecha" aria-hidden="true"><use href="#i-flecha-abajo"></use></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ========================= 02 · LA CASA ========================= -->
+<section class="seccion" id="casa" data-numero="02" data-surface="paper" aria-labelledby="t-casa">
+  <div class="envoltorio">
+    <div class="cabecera-seccion">
+      <div class="cabecera-seccion__fila">
+        <h2 class="titulo-seccion" id="t-casa">La casa</h2>
+        <span class="dato">02</span>
+      </div>
+      <p class="cabecera-seccion__nota">Qué es Vera cuando se apaga el marketing.</p>
+    </div>
+
+    <div class="casa">
+      <div class="prosa prosa--guia">
+        <p>Vera abrió en 2019 en un local de la calle del Espíritu Santo que antes fue
+        una mercería y que todavía conserva el suelo de terrazo original. Cuarenta y dos
+        cubiertos, catorce mesas, una barra de seis taburetes y ninguna intención de
+        parecer más de lo que es: un bistró de barrio donde se cocina en serio.</p>
+
+        <p>La carta cambia cuatro veces al año y hay cinco o seis platos que se mueven
+        cada semana, según lo que llegue. El pescado viene de lonja tres días por semana;
+        la verdura, de dos huertas de Aranjuez y del Bajo Jarama; la carne, de vacas de
+        más de ocho años maduradas cuarenta días. Nada de eso es una promesa: son las
+        facturas de un martes cualquiera, y quien pregunte en sala verá el nombre del
+        proveedor de cada cosa que se sirve.</p>
+
+        <p>Nerea Ibarra dirige la cocina. Pasó doce años entre parrillas y fogones de
+        casas donde el producto mandaba antes de que eso fuera un argumento de venta,
+        y trajo de allí una idea sencilla: si el género es bueno, hay que tocarlo poco.
+        Por eso en Vera hay brasa, hay arroces y hay salsas hechas con hueso y tiempo,
+        y no hay espumas.</p>
+
+        <p>Del vino se encarga Diego Salom. Noventa referencias, y más de la mitad de
+        productores que trabajan menos de diez hectáreas y embotellan sin corregir.
+        No hay carta de vinos impresa: hay una conversación de dos minutos en la mesa
+        y una botella abierta que casi nunca es la que esperabas.</p>
+
+        <p>El resto es lo de siempre: mantel de papel, servicio que sabe cuándo
+        desaparecer, música a un volumen en el que se puede hablar y nadie mirando el
+        reloj para que liberes la mesa.</p>
+      </div>
+
+      <div class="casa__rail">
+        <div class="casa__marca">
+          <p class="dato">Desde</p>
+          <p class="casa__cifra">2019</p>
+          <p>Siete temporadas en el mismo local de Espíritu Santo.</p>
+        </div>
+        <div class="casa__marca">
+          <p class="dato">La sala</p>
+          <p class="casa__cifra">42 cubiertos</p>
+          <p>14 mesas, 6 taburetes de barra y 4 mesas de terraza en primavera y verano.</p>
+        </div>
+        <div class="casa__marca">
+          <p class="dato">La carta</p>
+          <p class="casa__cifra">4 cambios al año</p>
+          <p>Más cinco o seis platos que rotan cada semana con el mercado.</p>
+        </div>
+        <div class="casa__marca">
+          <p class="dato">La bodega</p>
+          <p class="casa__cifra">90 referencias</p>
+          <p>52 de productores con menos de diez hectáreas. 14 vinos por copa.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="casa__laminas">
+      <figure class="lamina">
+        <picture>
+          <!-- SUSTITUCIÓN por fotografía real. Sube las variantes a assets/img/ y
+               descomenta estas dos líneas: el navegador servirá WebP/AVIF y sólo
+               caerá al SVG si no las soporta. Instrucciones en README.md.
+          <source type="image/avif" srcset="assets/img/comedor-800.avif 800w, assets/img/comedor-1600.avif 1600w" sizes="(min-width: 48rem) 55vw, 92vw">
+          <source type="image/webp" srcset="assets/img/comedor-800.webp 800w, assets/img/comedor-1600.webp 1600w" sizes="(min-width: 48rem) 55vw, 92vw">
+          -->
+          <img src="assets/art/sala-comedor.svg" width="1200" height="900"
+               loading="lazy" decoding="async"
+               alt="Grabado del comedor de Vera: banco corrido a lo largo de la pared, tres mesas redondas y lámparas colgantes encendidas.">
+        </picture>
+        <figcaption>
+          <span>Lám. II · El comedor</span>
+          <span>14 mesas</span>
+        </figcaption>
+      </figure>
+
+      <figure class="lamina">
+        <picture>
+          <!--
+          <source type="image/avif" srcset="assets/img/barra-600.avif 600w, assets/img/barra-1200.avif 1200w" sizes="(min-width: 48rem) 38vw, 92vw">
+          <source type="image/webp" srcset="assets/img/barra-600.webp 600w, assets/img/barra-1200.webp 1200w" sizes="(min-width: 48rem) 38vw, 92vw">
+          -->
+          <img src="assets/art/sala-barra.svg" width="900" height="1200"
+               loading="lazy" decoding="async"
+               alt="Grabado de la barra de Vera: estantería con botellas, copas colgadas y tres taburetes.">
+        </picture>
+        <figcaption>
+          <span>Lám. III · La barra</span>
+          <span>6 taburetes</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= 03 · LA CARTA ========================= -->
+<section class="seccion" id="carta" data-numero="03" data-surface="paper-2" aria-labelledby="t-carta">
+  <div class="envoltorio">
+    <div class="cabecera-seccion">
+      <div class="cabecera-seccion__fila">
+        <h2 class="titulo-seccion" id="t-carta">La carta</h2>
+        <span class="dato">03</span>
+      </div>
+      <p class="cabecera-seccion__nota">
+        Precios con IVA incluido. Abre cualquier plato para ver de qué está hecho.
+        Carta de otoño&ndash;invierno; los platos marcados con <em>mercado</em> cambian cada semana.
+      </p>
+    </div>
+
+    <div class="carta__grupo" data-carta>
+      <div class="carta__titulo">
+        <h3>Para empezar</h3>
+        <span class="dato">Para compartir · 6 platos</span>
+      </div>
+      <ul class="platos">
+        <li class="plato" data-cara="no">
+          <button class="plato__lomo" type="button" aria-expanded="false" aria-controls="p-01">
+            <span>
+              <span class="plato__nombre">Tomate de Barbastro, anchoa del Cantábrico y albahaca</span>
+              <span class="plato__marcas"><i class="marca-dieta marca-dieta--sg" aria-hidden="true">sg</i><span class="oculto-visual"> (sin gluten)</span></span>
+            </span>
+            <span class="plato__precio">14&nbsp;€</span>
+            <span class="plato__pomo" aria-hidden="true"></span>
+          </button>
+          <div class="plato__panel" id="p-01"><div>
+            <div class="plato__contenido">
+              <p class="plato__descripcion">Tomate de secano de Barbastro en dos cortes, anchoa 00 de Santoña
+                curada ocho meses, aceite de arbequina y albahaca del huerto. De junio a octubre; el resto del
+                año se sustituye por tomate en conserva de la casa.</p>
+              <dl class="tabla-datos plato__meta">
+                <div class="tabla-datos__fila"><dt class="dato">Temporada</dt><dd class="tabla-datos__valor">Jun&ndash;oct</dd></div>
+                <div class="tabla-datos__fila"><dt class="dato">Alérgenos</dt><dd class="tabla-datos__valor">Pescado</dd></div>
+              </dl>
+            </div>
+          </div></div>
+        </li>
+
+        <li class="plato" data-cara="no">
+          <button class="plato__lomo" type="button" aria-expanded="false" aria-controls="p-02">
+            <span><span class="plato__nombre">Croquetas de jamón ibérico</span></span>
+            <span class="plato__precio">11&nbsp;€</span>
+            <span class="plato__pomo" aria-hidden="true"></span>
+          </button>
+          <div class="plato__panel" id="p-02"><div>
+            <div class="plato__contenido">
+              <p class="plato__descripcion">Cinco unidades. Bechamel de leche cruda reposada 24 horas, jamón
+                ibérico de bellota picado a cuchillo y pan rallado de hogaza del día anterior. La receta no ha
+                cambiado desde 2019 y no va a cambiar.</p>
+              <dl class="tabla-datos plato__meta">
+                <div class="tabla-datos__fila"><dt class="dato">Unidades</dt><dd class="tabla-datos__valor">5</dd></div>
+                <div class="tabla-datos__fila"><dt class="dato">Alérgenos</dt><dd class="tabla-datos__valor">Gluten, lácteos, huevo</dd></div>
+              </dl>
+            </div>
+          </div></div>
+        </li>
+
+        <li class="plato" data-cara="no">
+          <button class="plato__lomo" type="button" aria-expanded="false" aria-controls="p-03">
+            <span><span class="plato__nombre">Steak tartar de vaca vieja, mostaza antigua y patata soufflé</span></span>
+            <span class="plato__precio">19&nbsp;€</span>
+            <span class="plato__pomo" aria-hidden="true"></span>
+          </button>
+          <div class="plato__panel" id="p-03"><div>
+            <div class="plato__contenido">
+              <p class="plato__descripcion">Lomo de vaca rubia gallega de nueve años, cortado a cuchillo al
+                momento. Se aliña en sala delante de la mesa; el punto de mostaza y de picante se ajusta a
+                gusto. Con patata soufflé hecha al pase.</p>
+              <dl class="tabla-datos plato__meta">
+                <div class="tabla-datos__fila"><dt class="dato">Origen</dt><dd class="tabla-datos__valor">Rubia gallega, 9 años</dd></div>
+                <div class="tabla-datos__fila"><dt class="dato">Alérgenos</dt><dd class="tabla-datos__valor">Huevo, mostaza, sulfitos</dd></div>
+              </dl>
+            </div>
+          </div></div>
+        </li>
+
+        <li class="plato" data-cara="no">
+          <button class="plato__lomo" type="button" aria-expanded="false" aria-controls="p-04">
+            <span>
+              <span class="plato__nombre">Alcachofas confitadas, papada ibérica y avellana</span>
+              <span class="plato__marcas"><i class="marca-dieta marca-dieta--sg" aria-hidden="true">sg</i><span class="oculto-visual"> (sin gluten)</span></span>
+            </span>
+            <span class="plato__precio">15&nbsp;€</span>
+            <span class="plato__pomo" aria-hidden="true"></span>
+          </button>
+          <div class="plato__panel" id="p-04"><div>
+            <div class="plato__contenido">
+              <p class="plato__descripcion">Alcachofa de Tudela confitada en su aceite y terminada a la
+                plancha, papada curada en casa seis semanas y avellana de Reus tostada. Se puede pedir sin
+                papada y sigue funcionando.</p>
+              <dl class="tabla-datos plato__meta">
+                <div class="tabla-datos__fila"><dt class="dato">Temporada</dt><dd class="tabla-datos__valor">Nov&ndash;abr</dd></div>
+                <div class="tabla-datos__fila"><dt class="dato">Alérgenos</dt><dd class="tabla-datos__valor">Frutos de cáscara</dd></div>
+              </dl>
+            </div>
+          </div></div>
+        </li>
+
+        <li class="plato" data-cara="no">
+          <button class="plato__lomo" type="button" aria-expanded="false" aria-controls="p-05">
+            <span><span class="plato__nombre">Ensaladilla de bonito y encurtidos de la casa</span></span>
+            <span class="plato__precio">12&nbsp;€</span>
+            <span class="plato__pomo" aria-hidden="true"></span>
+          </button>
+          <div class="plato__panel" id="p-05"><div>
+            <div class="plato__contenido">
+              <p class="plato__descripcion">Patata de Álava cocida entera y pelada en caliente, bonito del
+                norte en aceite, mayonesa de huevo campero y los encurtidos que salgan esa semana del bote.
+                Sale fría de verdad, no del frigorífico.</p>
+              <dl class="tabla-datos plato__meta">
+                <div class="tabla-datos__fila"><dt class="dato">Ración</dt><dd class="tabla-datos__valor">Para 2</dd></div>
+                <div class="tabla-datos__fila"><dt class="dato">Alérgenos</dt><dd class="tabla-datos__valor">Pescado, huevo</dd></div>
+              </dl>
+            </div>
+          </div></div>
+        </li>
+
+        <li class="plato" data-cara="no">
+          <button class="plato__lomo" type="button" aria-expanded="false" aria-controls="p-06">
+            <span>
+              <span class="plato__nombre">Burrata de Puglia, higos y aceite de Baena</span>
+              <span class="plato__marcas"><i class="marca-dieta" aria-hidden="true">v</i><span class="oculto-visual"> (vegetariano)</span></span>
+            </span>
+            <span class="plato__precio">16&nbsp;€</span>
+            <span class="plato__pomo" aria-hidden="true"></span>
+          </button>
+          <div class="plato__panel" id="p-06"><div>
+            <div class="plato__contenido">
+              <p class="plato__descripcion">Burrata entera de 250 g que llega los martes y los viernes,
+                higos asados con miel de romero y aceite de picual de Baena. Con pan de masa madre tostado.</p>
+              <dl class="tabla-datos plato__meta">
+                <div class="tabla-datos__fila"><dt class="dato">Peso</dt><dd class="tabla-datos__valor">250 g</dd></div>
+                <div class="tabla-datos__fila"><dt class="dato">Alérgenos</dt><dd class="tabla-datos__valor">Lácteos, gluten</dd></div>
+              </dl>
+            </div>
+          </div></div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="carta__grupo" data-carta>
+      <div class="carta__titulo">
+        <h3>Principales</h3>
+        <span class="dato">Individual · 6 platos</span>
+      </div>
+      <ul class="platos">
+        <li class="plato" data-cara="no">
+          <button class="plato__lomo" type="button" aria-expanded="false" aria-controls="p-11">
+            <span><span class="plato__nombre">Lubina salvaje a la brasa, hinojo y beurre blanc de txakoli</span></span>
+            <span class="plato__precio">26&nbsp;€</span>
+            <span class="plato__pomo" aria-hidden="true"></span>
+          </button>
+          <div class="plato__panel" id="p-11"><div>
+            <div class="plato__contenido">
+              <p class="plato__descripcion">Lubina de anzuelo de entre 1,2 y 1,8 kg, según lo que entre en
+                lonja. Se hace entera a la brasa de encina y se desespina en sala. Hinojo escabechado y una
+                beurre blanc montada con txakoli de Getaria. Si sólo vas a pedir un plato, pide este.</p>
+              <dl class="tabla-datos plato__meta">
+                <div class="tabla-datos__fila"><dt class="dato">Origen</dt><dd class="tabla-datos__valor">Lonja, 3 días/semana</dd></div>
+                <div class="tabla-datos__fila"><dt class="dato">Alérgenos</dt><dd class="tabla-datos__valor">Pescado, lácteos, sulfitos</dd></div>
+              </dl>
+            </div>
+          </div></div>
+        </li>
+
+        <li class="plato" data-cara="no">
+          <button class="plato__lomo" type="button" aria-expanded="false" aria-controls="p-12">
+            <span>
+              <span class="plato__nombre">Arroz meloso de carabinero y azafrán</span>
+              <span class="plato__marcas"><i class="marca-dieta marca-dieta--sg" aria-hidden="true">sg</i><span class="oculto-visual"> (sin gluten)</span></span>
+            </span>
+            <span class="plato__precio">24&nbsp;€</span>
+            <span class="plato__pomo" aria-hidden="true"></span>
+          </button>
+          <div class="plato__panel" id="p-12"><div>
+            <div class="plato__contenido">
+              <p class="plato__descripcion">Mínimo dos personas; el precio es por persona. Arroz bomba de
+                Calasparra, fondo de cabezas de carabinero reducido cuatro horas y azafrán de La Mancha.
+                Tarda 22 minutos desde que se pide: conviene encargarlo al sentarse.</p>
+              <dl class="tabla-datos plato__meta">
+                <div class="tabla-datos__fila"><dt class="dato">Mínimo</dt><dd class="tabla-datos__valor">2 personas</dd></div>
+                <div class="tabla-datos__fila"><dt class="dato">Espera</dt><dd class="tabla-datos__valor">22 min</dd></div>
+                <div class="tabla-datos__fila"><dt class="dato">Alérgenos</dt><dd class="tabla-datos__valor">Crustáceos</dd></div>
+              </dl>
+            </div>
+          </div></div>
+        </li>
+
+        <li class="plato" data-cara="no">
+          <button class="plato__lomo" type="button" aria-expanded="false" aria-controls="p-13">
+            <span>
+              <span class="plato__nombre">Presa ibérica de bellota, puré ahumado y pimientos de cristal</span>
+              <span class="plato__marcas"><i class="marca-dieta marca-dieta--sg" aria-hidden="true">sg</i><span class="oculto-visual"> (sin gluten)</span></span>
+            </span>
+            <span class="plato__precio">23&nbsp;€</span>
+            <span class="plato__pomo" aria-hidden="true"></span>
+          </button>
+          <div class="plato__panel" id="p-13"><div>
+            <div class="plato__contenido">
+              <p class="plato__descripcion">Presa de bellota de Jabugo a la brasa, servida al punto salvo que
+                se pida otra cosa. Puré de patata ahumado con sarmiento y pimientos de cristal de Lodosa
+                confitados. 220 g.</p>
+              <dl class="tabla-datos plato__meta">
+                <div class="tabla-datos__fila"><dt class="dato">Peso</dt><dd class="tabla-datos__valor">220 g</dd></div>
+                <div class="tabla-datos__fila"><dt class="dato">Alérgenos</dt><dd class="tabla-datos__valor">Lácteos</dd></div>
+              </dl>
+            </div>
+          </div></div>
+        </li>
+
+        <li class="plato" data-cara="no">
+          <button class="plato__lomo" type="button" aria-expanded="false" aria-controls="p-14">
+            <span>
+              <span class="plato__nombre">Merluza de pincho al pilpil de sus espinas</span>
+              <span class="plato__marcas"><i class="marca-dieta marca-dieta--sg" aria-hidden="true">sg</i><span class="oculto-visual"> (sin gluten)</span></span>
+            </span>
+            <span class="plato__precio">25&nbsp;€</span>
+            <span class="plato__pomo" aria-hidden="true"></span>
+          </button>
+          <div class="plato__panel" id="p-14"><div>
+            <div class="plato__contenido">
+              <p class="plato__descripcion">Lomo de merluza de pincho de Celeiro, hecho a baja temperatura y
+                terminado en la cazuela con un pilpil montado con la gelatina de sus propias espinas. Sin
+                harina, sin nata y sin atajos.</p>
+              <dl class="tabla-datos plato__meta">
+                <div class="tabla-datos__fila"><dt class="dato">Origen</dt><dd class="tabla-datos__valor">Celeiro, Lugo</dd></div>
+                <div class="tabla-datos__fila"><dt class="dato">Alérgenos</dt><dd class="tabla-datos__valor">Pescado</dd></div>
+              </dl>
+            </div>
+          </div></div>
+        </li>
+
+        <li class="plato" data-cara="no">
+          <button class="plato__lomo" type="button" aria-expanded="false" aria-controls="p-15">
+            <span><span class="plato__nombre">Canelón de pollo de corral y trufa de verano</span></span>
+            <span class="plato__precio">19&nbsp;€</span>
+            <span class="plato__pomo" aria-hidden="true"></span>
+          </button>
+          <div class="plato__panel" id="p-15"><div>
+            <div class="plato__contenido">
+              <p class="plato__descripcion">Dos canelones de pasta fresca hecha en casa, relleno de pollo de
+                corral asado y desmenuzado, bechamel ligera y trufa de verano rallada al pase. El plato que
+                más se repite entre semana.</p>
+              <dl class="tabla-datos plato__meta">
+                <div class="tabla-datos__fila"><dt class="dato">Unidades</dt><dd class="tabla-datos__valor">2</dd></div>
+                <div class="tabla-datos__fila"><dt class="dato">Alérgenos</dt><dd class="tabla-datos__valor">Gluten, lácteos, huevo</dd></div>
+              </dl>
+            </div>
+          </div></div>
+        </li>
+
+        <li class="plato" data-cara="no">
+          <button class="plato__lomo" type="button" aria-expanded="false" aria-controls="p-16">
+            <span>
+              <span class="plato__nombre">Coliflor asada entera, tahini y granada</span>
+              <span class="plato__marcas"><i class="marca-dieta" aria-hidden="true">v</i><span class="oculto-visual"> (vegano)</span><i class="marca-dieta marca-dieta--sg" aria-hidden="true">sg</i><span class="oculto-visual"> (sin gluten)</span></span>
+            </span>
+            <span class="plato__precio">17&nbsp;€</span>
+            <span class="plato__pomo" aria-hidden="true"></span>
+          </button>
+          <div class="plato__panel" id="p-16"><div>
+            <div class="plato__contenido">
+              <p class="plato__descripcion">Coliflor entera asada dos horas a baja temperatura y terminada a
+                la brasa, tahini de sésamo tostado, granada y menta. Es un principal de verdad, no una
+                guarnición con nombre largo.</p>
+              <dl class="tabla-datos plato__meta">
+                <div class="tabla-datos__fila"><dt class="dato">Dieta</dt><dd class="tabla-datos__valor">Vegano</dd></div>
+                <div class="tabla-datos__fila"><dt class="dato">Alérgenos</dt><dd class="tabla-datos__valor">Sésamo</dd></div>
+              </dl>
+            </div>
+          </div></div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="carta__grupo" data-carta>
+      <div class="carta__titulo">
+        <h3>Postres</h3>
+        <span class="dato">Hechos en casa · 3 platos</span>
+      </div>
+      <ul class="platos">
+        <li class="plato" data-cara="no">
+          <button class="plato__lomo" type="button" aria-expanded="false" aria-controls="p-21">
+            <span><span class="plato__nombre">Torrija caramelizada de brioche y helado de leche merengada</span></span>
+            <span class="plato__precio">8&nbsp;€</span>
+            <span class="plato__pomo" aria-hidden="true"></span>
+          </button>
+          <div class="plato__panel" id="p-21"><div>
+            <div class="plato__contenido">
+              <p class="plato__descripcion">Brioche de la casa empapado 12 horas en leche infusionada con
+                canela y piel de limón, caramelizado en la plancha al pase. Helado de leche merengada hecho
+                aquí. Es el postre por el que la gente vuelve.</p>
+              <dl class="tabla-datos plato__meta">
+                <div class="tabla-datos__fila"><dt class="dato">Reposo</dt><dd class="tabla-datos__valor">12 h</dd></div>
+                <div class="tabla-datos__fila"><dt class="dato">Alérgenos</dt><dd class="tabla-datos__valor">Gluten, lácteos, huevo</dd></div>
+              </dl>
+            </div>
+          </div></div>
+        </li>
+        <li class="plato" data-cara="no">
+          <button class="plato__lomo" type="button" aria-expanded="false" aria-controls="p-22">
+            <span>
+              <span class="plato__nombre">Tarta de queso de La Vera, curada ocho semanas</span>
+              <span class="plato__marcas"><i class="marca-dieta" aria-hidden="true">v</i><span class="oculto-visual"> (vegetariano)</span></span>
+            </span>
+            <span class="plato__precio">9&nbsp;€</span>
+            <span class="plato__pomo" aria-hidden="true"></span>
+          </button>
+          <div class="plato__panel" id="p-22"><div>
+            <div class="plato__contenido">
+              <p class="plato__descripcion">Con queso de cabra de la comarca de La Vera curado ocho semanas,
+                que le da la punta salada. Cuajada al horno y servida templada, no fría.</p>
+              <dl class="tabla-datos plato__meta">
+                <div class="tabla-datos__fila"><dt class="dato">Alérgenos</dt><dd class="tabla-datos__valor">Lácteos, huevo, gluten</dd></div>
+              </dl>
+            </div>
+          </div></div>
+        </li>
+        <li class="plato" data-cara="no">
+          <button class="plato__lomo" type="button" aria-expanded="false" aria-controls="p-23">
+            <span>
+              <span class="plato__nombre">Sorbete de limón y albahaca</span>
+              <span class="plato__marcas"><i class="marca-dieta" aria-hidden="true">v</i><span class="oculto-visual"> (vegano)</span><i class="marca-dieta marca-dieta--sg" aria-hidden="true">sg</i><span class="oculto-visual"> (sin gluten)</span></span>
+            </span>
+            <span class="plato__precio">7&nbsp;€</span>
+            <span class="plato__pomo" aria-hidden="true"></span>
+          </button>
+          <div class="plato__panel" id="p-23"><div>
+            <div class="plato__contenido">
+              <p class="plato__descripcion">Limón de Vélez y albahaca fresca. Sin lácteos, sin gluten y sin
+                azúcar añadido más allá del imprescindible. La salida honesta después del arroz.</p>
+              <dl class="tabla-datos plato__meta">
+                <div class="tabla-datos__fila"><dt class="dato">Alérgenos</dt><dd class="tabla-datos__valor">Ninguno declarado</dd></div>
+              </dl>
+            </div>
+          </div></div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="menus">
+      <div class="menu-fijo">
+        <p class="dato">Martes a viernes · mediodía</p>
+        <h3 class="subtitulo">Menú del día</h3>
+        <p class="menu-fijo__precio">21&nbsp;€</p>
+        <p>Entrante, principal, postre, pan y bebida. Tres opciones en cada pase, escritas
+        cada mañana en la pizarra de la entrada. Se sirve hasta las 15:30.</p>
+      </div>
+      <div class="menu-fijo">
+        <p class="dato">Noches · mesa completa</p>
+        <h3 class="subtitulo">Menú Vera</h3>
+        <p class="menu-fijo__precio">48&nbsp;€</p>
+        <p>Seis pases para compartir que elige cocina con lo que haya entrado ese día.
+        Se pide para toda la mesa y se adapta a alergias avisando al reservar.</p>
+      </div>
+    </div>
+
+    <ul class="leyenda-marcas">
+      <li><i class="marca-dieta">v</i> <span class="dato">Vegetariano o vegano</span></li>
+      <li><i class="marca-dieta marca-dieta--sg">sg</i> <span class="dato">Sin gluten</span></li>
+      <li>
+        <svg class="icono icono--pequeno" aria-hidden="true" style="color:var(--oxblood)"><use href="#i-alerta"></use></svg>
+        <span class="dato">Información completa de alérgenos disponible en sala</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========================= 04 · LA BODEGA ========================= -->
+<section class="seccion" id="bodega" data-numero="04" data-surface="bottle" aria-labelledby="t-bodega">
+  <div class="envoltorio">
+    <div class="cabecera-seccion">
+      <div class="cabecera-seccion__fila">
+        <h2 class="titulo-seccion" id="t-bodega">La bodega</h2>
+        <span class="dato">04</span>
+      </div>
+      <p class="cabecera-seccion__nota">
+        Noventa referencias, catorce por copa. Una selección de lo que suele haber abierto;
+        la carta completa está en la mesa y cambia cada mes.
+      </p>
+    </div>
+
+    <div class="bodega__rail" data-rail tabindex="0" role="group" aria-label="Selección de vinos, desplazable en horizontal">
+      <article class="etiqueta">
+        <div class="etiqueta__lote"><span class="dato">Lote 01</span><span class="dato">Gredos</span></div>
+        <h3 class="etiqueta__cuvee">La Bruja de Rozas</h3>
+        <p class="etiqueta__productor">Comando G · Sierra de Gredos</p>
+        <p class="etiqueta__nota">Garnacha de viñas viejas a 900 metros. Fresca, de fruta roja y con la
+        acidez alta que pide la brasa. El tinto que más se pide con la presa.</p>
+        <div class="etiqueta__precios">
+          <p class="etiqueta__precio"><span class="dato">Copa</span><b>6,50&nbsp;€</b></p>
+          <p class="etiqueta__precio"><span class="dato">Botella</span><b>29&nbsp;€</b></p>
+        </div>
+      </article>
+
+      <article class="etiqueta">
+        <div class="etiqueta__lote"><span class="dato">Lote 02</span><span class="dato">Madrid</span></div>
+        <h3 class="etiqueta__cuvee">Navaherreros Blanco</h3>
+        <p class="etiqueta__productor">Bernabeleva · Vinos de Madrid</p>
+        <p class="etiqueta__nota">Albillo real de San Martín de Valdeiglesias. Untuoso sin ser pesado,
+        con nota de almendra. Un blanco de Madrid que casi nadie espera que sea así de bueno.</p>
+        <div class="etiqueta__precios">
+          <p class="etiqueta__precio"><span class="dato">Copa</span><b>5,80&nbsp;€</b></p>
+          <p class="etiqueta__precio"><span class="dato">Botella</span><b>26&nbsp;€</b></p>
+        </div>
+      </article>
+
+      <article class="etiqueta">
+        <div class="etiqueta__lote"><span class="dato">Lote 03</span><span class="dato">Tenerife</span></div>
+        <h3 class="etiqueta__cuvee">Táganan</h3>
+        <p class="etiqueta__productor">Envínate · Anaga, Tenerife</p>
+        <p class="etiqueta__nota">Mezcla de castas atlánticas casi perdidas, en suelo volcánico y a pie de
+        acantilado. Salino, con hierba y humo. Con la lubina es otra cosa.</p>
+        <div class="etiqueta__precios">
+          <p class="etiqueta__precio"><span class="dato">Copa</span><b>8,50&nbsp;€</b></p>
+          <p class="etiqueta__precio"><span class="dato">Botella</span><b>38&nbsp;€</b></p>
+        </div>
+      </article>
+
+      <article class="etiqueta">
+        <div class="etiqueta__lote"><span class="dato">Lote 04</span><span class="dato">Granada</span></div>
+        <h3 class="etiqueta__cuvee">Rubaiyat</h3>
+        <p class="etiqueta__productor">Barranco Oscuro · Cádiar, Granada</p>
+        <p class="etiqueta__nota">Viñedo a 1.368 metros, sin sulfitos añadidos. Un tinto ligero, algo salvaje
+        y muy vivo. Se sirve fresco. No es para todo el mundo y por eso está aquí.</p>
+        <div class="etiqueta__precios">
+          <p class="etiqueta__precio"><span class="dato">Copa</span><b>7,00&nbsp;€</b></p>
+          <p class="etiqueta__precio"><span class="dato">Botella</span><b>32&nbsp;€</b></p>
+        </div>
+      </article>
+
+      <article class="etiqueta">
+        <div class="etiqueta__lote"><span class="dato">Lote 05</span><span class="dato">Córdoba</span></div>
+        <h3 class="etiqueta__cuvee">Sierra de Montilla</h3>
+        <p class="etiqueta__productor">Marenas · Montilla-Moriles</p>
+        <p class="etiqueta__nota">Pedro Ximénez seco criado bajo velo de flor en tinaja. Punzante y
+        salado. Con la ensaladilla y con las anchoas es la combinación de la casa.</p>
+        <div class="etiqueta__precios">
+          <p class="etiqueta__precio"><span class="dato">Copa</span><b>6,00&nbsp;€</b></p>
+          <p class="etiqueta__precio"><span class="dato">Botella</span><b>27&nbsp;€</b></p>
+        </div>
+      </article>
+
+      <article class="etiqueta">
+        <div class="etiqueta__lote"><span class="dato">Lote 06</span><span class="dato">Gipuzkoa</span></div>
+        <h3 class="etiqueta__cuvee">Sidra natural</h3>
+        <p class="etiqueta__productor">Bereziartua · Astigarraga</p>
+        <p class="etiqueta__nota">Escanciada en la barra. Ácida, con cuerpo y con la punta amarga justa.
+        La alternativa cuando alguien de la mesa no bebe vino y no quiere una cerveza.</p>
+        <div class="etiqueta__precios">
+          <p class="etiqueta__precio"><span class="dato">Vaso</span><b>4,50&nbsp;€</b></p>
+          <p class="etiqueta__precio"><span class="dato">Botella</span><b>19&nbsp;€</b></p>
+        </div>
+      </article>
+    </div>
+
+    <p class="bodega__nota-rail">
+      <svg class="icono icono--pequeno" aria-hidden="true"><use href="#i-flecha-derecha"></use></svg>
+      <span class="dato">Arrastra o desliza para ver las seis · 90 referencias en sala</span>
+    </p>
+  </div>
+</section>
+
+<!-- ========================= 05 · LA SALA ========================= -->
+<section class="seccion" id="sala" data-numero="05" data-surface="paper" aria-labelledby="t-sala">
+  <div class="envoltorio">
+    <div class="cabecera-seccion">
+      <div class="cabecera-seccion__fila">
+        <h2 class="titulo-seccion" id="t-sala">La sala</h2>
+        <span class="dato">05</span>
+      </div>
+      <p class="cabecera-seccion__nota">
+        Para qué sirve este comedor y para qué no. Preferimos decirlo antes de que reserves.
+      </p>
+    </div>
+
+    <table class="ocasiones">
+      <caption>Recomendaciones por tipo de mesa y franja horaria.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Vienes a</th>
+          <th scope="col">Qué te vas a encontrar</th>
+          <th scope="col">Mejor hora</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Cena de pareja</th>
+          <td>Mesas 3, 4 y 11, junto a la ventana. Luz baja y conversación posible: el ruido
+          medio en sala llena es de 62 dB. Nadie va a meteros prisa para liberar la mesa.</td>
+          <td>21:00</td>
+        </tr>
+        <tr>
+          <th scope="row">Comida de trabajo</th>
+          <td>Mesa 14, al fondo y separada del paso. Menú del día en 55 minutos si se avisa
+          al sentarse, y factura con datos fiscales en el momento.</td>
+          <td>14:00</td>
+        </tr>
+        <tr>
+          <th scope="row">Grupo de 6 a 10</th>
+          <td>Mesa larga del fondo, uniendo la 12 y la 13. A partir de 9 personas cerramos el
+          menú por teléfono para que la cocina pueda con todo a la vez.</td>
+          <td>20:30 · 14:00</td>
+        </tr>
+        <tr>
+          <th scope="row">Afterwork</th>
+          <td>Barra, sin reserva. Seis taburetes, medias raciones y vino por copa hasta las
+          21:00. Se puede cenar sólo en la barra sin sentirse de segunda.</td>
+          <td>19:30</td>
+        </tr>
+        <tr>
+          <th scope="row">Comida de domingo</th>
+          <td>Servicio único, sólo mediodía, con la sala más lenta de la semana. Es el turno
+          en el que más gente pide arroz. Cerramos a las 16:30 sin apagar las luces antes.</td>
+          <td>14:30</td>
+        </tr>
+        <tr>
+          <th scope="row">Venir solo</th>
+          <td>La barra está pensada para eso. Carta completa, y si te apetece hablar de lo
+          que hay abierto, Diego está detrás. Si no te apetece, tampoco pasa nada.</td>
+          <td>Cualquiera</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="galeria">
+      <figure class="lamina">
+        <picture>
+          <!--
+          <source type="image/avif" srcset="assets/img/sala-1-600.avif 600w, assets/img/sala-1-1200.avif 1200w" sizes="(min-width: 48rem) 40vw, 92vw">
+          <source type="image/webp" srcset="assets/img/sala-1-600.webp 600w, assets/img/sala-1-1200.webp 1200w" sizes="(min-width: 48rem) 40vw, 92vw">
+          -->
+          <img src="assets/art/sala-comedor.svg" width="1200" height="900" loading="lazy" decoding="async"
+               alt="El comedor de Vera visto desde la entrada, con el banco corrido a la derecha.">
+        </picture>
+        <figcaption><span>Lám. IV · Comedor</span><span>62 dB en sala llena</span></figcaption>
+      </figure>
+      <figure class="lamina">
+        <picture>
+          <!--
+          <source type="image/avif" srcset="assets/img/sala-2-600.avif 600w, assets/img/sala-2-1200.avif 1200w" sizes="(min-width: 48rem) 32vw, 92vw">
+          <source type="image/webp" srcset="assets/img/sala-2-600.webp 600w, assets/img/sala-2-1200.webp 1200w" sizes="(min-width: 48rem) 32vw, 92vw">
+          -->
+          <img src="assets/art/sala-barra.svg" width="900" height="1200" loading="lazy" decoding="async"
+               alt="La barra de Vera con las copas colgadas y los taburetes vacíos antes del servicio.">
+        </picture>
+        <figcaption><span>Lám. V · Barra</span><span>Sin reserva</span></figcaption>
+      </figure>
+      <figure class="lamina">
+        <picture>
+          <!--
+          <source type="image/avif" srcset="assets/img/sala-3-600.avif 600w, assets/img/sala-3-1200.avif 1200w" sizes="(min-width: 48rem) 24vw, 92vw">
+          <source type="image/webp" srcset="assets/img/sala-3-600.webp 600w, assets/img/sala-3-1200.webp 1200w" sizes="(min-width: 48rem) 24vw, 92vw">
+          -->
+          <img src="assets/art/sala-mesa.svg" width="1000" height="1000" loading="lazy" decoding="async"
+               alt="Una mesa de dos puesta sobre mantel de papel, con la copa y la panera.">
+        </picture>
+        <figcaption><span>Lám. VI · Mesa 07</span><span>Junto a la ventana</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= 06 · EL EQUIPO ========================= -->
+<section class="seccion" id="equipo" data-numero="06" data-surface="paper-2" aria-labelledby="t-equipo">
+  <div class="envoltorio">
+    <div class="cabecera-seccion">
+      <div class="cabecera-seccion__fila">
+        <h2 class="titulo-seccion" id="t-equipo">El equipo</h2>
+        <span class="dato">06</span>
+      </div>
+      <p class="cabecera-seccion__nota">Tres personas y siete más en cocina y sala. Estas son las que firman.</p>
+    </div>
+
+    <ul class="equipo">
+      <li>
+        <figure class="lamina">
+          <picture>
+            <!-- Retrato. Bajo el pliegue: lazy obligatorio.
+            <source type="image/avif" srcset="assets/img/nerea-500.avif 500w, assets/img/nerea-1000.avif 1000w" sizes="(min-width: 48rem) 30vw, 92vw">
+            <source type="image/webp" srcset="assets/img/nerea-500.webp 500w, assets/img/nerea-1000.webp 1000w" sizes="(min-width: 48rem) 30vw, 92vw">
+            -->
+            <img src="assets/art/oficio-cocina.svg" width="800" height="1000" loading="lazy" decoding="async"
+                 alt="Grabado del oficio de cocina: dos cuchillos cruzados, sartén de hierro, mortero y un manojo de hierbas.">
+          </picture>
+        </figure>
+        <h3 class="equipo__nombre">Nerea Ibarra</h3>
+        <p class="dato equipo__cargo">Jefa de cocina · socia</p>
+        <p class="equipo__linea">Doce años en cocinas donde el producto mandaba antes de que fuera un
+        argumento de venta. Abrió Vera en 2019 y sigue haciendo el pase todas las noches.</p>
+      </li>
+      <li>
+        <figure class="lamina">
+          <picture>
+            <!--
+            <source type="image/avif" srcset="assets/img/diego-500.avif 500w, assets/img/diego-1000.avif 1000w" sizes="(min-width: 48rem) 30vw, 92vw">
+            <source type="image/webp" srcset="assets/img/diego-500.webp 500w, assets/img/diego-1000.webp 1000w" sizes="(min-width: 48rem) 30vw, 92vw">
+            -->
+            <img src="assets/art/oficio-bodega.svg" width="800" height="1000" loading="lazy" decoding="async"
+                 alt="Grabado del oficio de bodega: tres botellas etiquetadas en su cajón, sacacorchos y copa de cata.">
+          </picture>
+        </figure>
+        <h3 class="equipo__nombre">Diego Salom</h3>
+        <p class="dato equipo__cargo">Sumiller · socio</p>
+        <p class="equipo__linea">Monta la bodega visitando bodegas, no catálogos. Noventa referencias,
+        cincuenta y dos de productores con menos de diez hectáreas. Cero botellas por compromiso.</p>
+      </li>
+      <li>
+        <figure class="lamina">
+          <picture>
+            <!--
+            <source type="image/avif" srcset="assets/img/carmen-500.avif 500w, assets/img/carmen-1000.avif 1000w" sizes="(min-width: 48rem) 30vw, 92vw">
+            <source type="image/webp" srcset="assets/img/carmen-500.webp 500w, assets/img/carmen-1000.webp 1000w" sizes="(min-width: 48rem) 30vw, 92vw">
+            -->
+            <img src="assets/art/oficio-sala.svg" width="800" height="1000" loading="lazy" decoding="async"
+                 alt="Grabado del oficio de sala: bloc de comandas, campana de servicio, servilleta doblada y reloj de pared.">
+          </picture>
+        </figure>
+        <h3 class="equipo__nombre">Carmen Ocaña</h3>
+        <p class="dato equipo__cargo">Jefa de sala</p>
+        <p class="equipo__linea">Lleva la sala desde el primer día. Se sabe las alergias de los clientes
+        habituales de memoria y decide cuándo hay que dejar una mesa en paz.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========================= 07 · VOCES ========================= -->
+<!-- ⚠ CONTENIDO PROVISIONAL ⚠
+     Los cinco testimonios de abajo están INVENTADOS a petición del cliente,
+     como marcador de posición hasta tener reseñas reales. No representan a
+     personas existentes. Antes de publicar, sustitúyelos por reseñas
+     verificables (Google, TheFork, El Tenedor…) y añade entonces el bloque
+     Review/aggregateRating al JSON-LD del <head>. Ver README.md § Testimonios. -->
+<section class="seccion" id="voces" data-numero="07" data-surface="paper" aria-labelledby="t-voces">
+  <div class="envoltorio">
+    <div class="cabecera-seccion">
+      <div class="cabecera-seccion__fila">
+        <h2 class="titulo-seccion" id="t-voces">Voces</h2>
+        <span class="dato">07</span>
+      </div>
+      <p class="cabecera-seccion__nota">Lo que cuenta quien ya ha estado, sin recortar la parte incómoda.</p>
+    </div>
+
+    <ul class="voces">
+      <li>
+        <figure class="voz">
+          <blockquote><p>Reservé para un martes cualquiera y acabamos siendo los últimos en salir.
+          La lubina, y sobre todo que nadie te mire el reloj.</p></blockquote>
+          <figcaption>
+            <span class="voz__firma">Marta L.</span>
+            <span class="dato">Cena de pareja · marzo 2026</span>
+          </figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="voz">
+          <blockquote><p>Llevé a un cliente esperando quedar bien y quedé mejor. Diego nos sacó un
+          blanco de Madrid que ninguno de los dos conocía y se pasó dos minutos explicándolo,
+          ni uno más.</p></blockquote>
+          <figcaption>
+            <span class="voz__firma">Javier R.</span>
+            <span class="dato">Comida de trabajo · febrero 2026</span>
+          </figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="voz">
+          <blockquote><p>Somos seis, dos celíacos y una vegetariana. Lo resolvieron sin que la mesa
+          se enterara y sin que nadie comiera peor que el resto. Eso no me pasa casi nunca.</p></blockquote>
+          <figcaption>
+            <span class="voz__firma">Paula G.</span>
+            <span class="dato">Grupo · enero 2026</span>
+          </figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="voz">
+          <blockquote><p>El menú del día a 21 € es el secreto peor guardado de Malasaña. Voy dos
+          veces al mes y todavía no he repetido plato.</p></blockquote>
+          <figcaption>
+            <span class="voz__firma">Andrés T.</span>
+            <span class="dato">Comida entre semana · abril 2026</span>
+          </figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="voz">
+          <blockquote><p>Cumplí cuarenta aquí. Me acuerdo de la torrija más que de los regalos.
+          Un aviso: la sala es pequeña, si vais más de diez hay que hablarlo antes.</p></blockquote>
+          <figcaption>
+            <span class="voz__firma">Inés V.</span>
+            <span class="dato">Celebración · diciembre 2025</span>
+          </figcaption>
+        </figure>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========================= 08 · LA VISITA ========================= -->
+<section class="seccion" id="visita" data-numero="08" data-surface="oxblood" aria-labelledby="t-visita">
+  <div class="envoltorio">
+    <div class="cabecera-seccion">
+      <div class="cabecera-seccion__fila">
+        <h2 class="titulo-seccion" id="t-visita">La visita</h2>
+        <span class="dato">08</span>
+      </div>
+      <p class="cabecera-seccion__nota">Dónde estamos, cuándo abrimos y todo lo que conviene saber antes de venir.</p>
+    </div>
+
+    <div class="visita">
+      <div>
+        <h3 class="subtitulo" id="t-horario">Horario</h3>
+        <table class="horario" aria-labelledby="t-horario">
+          <tbody>
+            <tr data-dia="1"><th scope="row">Lunes</th><td>Cerrado</td></tr>
+            <tr data-dia="2"><th scope="row">Martes</th><td>13:30&ndash;16:00 · 20:00&ndash;23:30</td></tr>
+            <tr data-dia="3"><th scope="row">Miércoles</th><td>13:30&ndash;16:00 · 20:00&ndash;23:30</td></tr>
+            <tr data-dia="4"><th scope="row">Jueves</th><td>13:30&ndash;16:00 · 20:00&ndash;23:30</td></tr>
+            <tr data-dia="5"><th scope="row">Viernes</th><td>13:30&ndash;16:30 · 20:00&ndash;00:00</td></tr>
+            <tr data-dia="6"><th scope="row">Sábado</th><td>13:30&ndash;16:30 · 20:00&ndash;00:00</td></tr>
+            <tr data-dia="0"><th scope="row">Domingo</th><td>13:30&ndash;16:30</td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="subtitulo sep-arriba">Cómo llegar</h3>
+        <dl class="tabla-datos sep-arriba-corta">
+          <div class="tabla-datos__fila">
+            <dt class="dato">Dirección</dt>
+            <dd class="tabla-datos__valor">Calle del Espíritu Santo, 24<br>28004 Madrid · Malasaña</dd>
+          </div>
+          <div class="tabla-datos__fila">
+            <dt class="dato">Metro</dt>
+            <dd class="tabla-datos__valor">Tribunal (L1, L10) a 4 min · Noviciado (L2) a 6 min</dd>
+          </div>
+          <div class="tabla-datos__fila">
+            <dt class="dato">Autobús</dt>
+            <dd class="tabla-datos__valor">Líneas 3, 40, 147 y 149 en Gran Vía / Fuencarral</dd>
+          </div>
+          <div class="tabla-datos__fila">
+            <dt class="dato">Aparcamiento</dt>
+            <dd class="tabla-datos__valor">Zona SER azul. Parking Plaza del Dos de Mayo a 5 min andando</dd>
+          </div>
+        </dl>
+
+        <h3 class="subtitulo sep-arriba">Conviene saber</h3>
+        <ul class="politicas sep-arriba-corta">
+          <li>
+            <svg class="icono icono--pequeno" aria-hidden="true"><use href="#i-grupo"></use></svg>
+            <span>Grupos de más de 8 personas: sólo por teléfono, y cerramos el menú antes para
+            que la cocina pueda servir a todos a la vez.</span>
+          </li>
+          <li>
+            <svg class="icono icono--pequeno" aria-hidden="true"><use href="#i-alerta"></use></svg>
+            <span>Alergias e intolerancias: avísanos al reservar y lo resolvemos. Tenemos la ficha
+            de alérgenos de los catorce grupos a disposición en sala.</span>
+          </li>
+          <li>
+            <svg class="icono icono--pequeno" aria-hidden="true"><use href="#i-accesible"></use></svg>
+            <span>Acceso sin escalones desde la calle y aseo adaptado. La barra está a 110 cm;
+            si necesitas mesa baja, dínoslo al reservar y te la guardamos.</span>
+          </li>
+          <li>
+            <svg class="icono icono--pequeno" aria-hidden="true"><use href="#i-perro"></use></svg>
+            <span>Se admiten perros en terraza y en las dos mesas de la entrada.</span>
+          </li>
+          <li>
+            <svg class="icono icono--pequeno" aria-hidden="true"><use href="#i-reloj"></use></svg>
+            <span>Guardamos la mesa 15 minutos. Si vas a llegar más tarde, una llamada y no hay problema.</span>
+          </li>
+          <li>
+            <svg class="icono icono--pequeno" aria-hidden="true"><use href="#i-hoja"></use></svg>
+            <span>Siempre hay al menos dos principales vegetarianos y uno vegano en carta.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="subtitulo" id="t-plano">Dónde estamos</h3>
+        <!-- Plano dibujado en casa: sin iframe de terceros, sin cookies,
+             sin petición externa y sin coste de rendimiento. -->
+        <svg class="plano" viewBox="0 0 600 460" role="img" aria-labelledby="t-plano plano-desc" style="margin-top:1rem">
+          <desc id="plano-desc">Plano esquemático de la manzana. Vera está en la calle del Espíritu Santo,
+          entre la calle del Pez y la corredera Alta de San Pablo, a cuatro minutos del metro de Tribunal.</desc>
+          <rect width="600" height="460" fill="#350C13"/>
+          <g stroke="#F4EDE2" stroke-opacity=".16" stroke-width="1">
+            <path d="M0 60H600M0 160H600M0 300H600M0 400H600M90 0V460M240 0V460M400 0V460M520 0V460"/>
+          </g>
+          <!-- manzanas -->
+          <g fill="#F4EDE2" fill-opacity=".07" stroke="#F4EDE2" stroke-opacity=".22" stroke-width="1.5">
+            <rect x="96" y="66" width="138" height="88"/>
+            <rect x="246" y="66" width="148" height="88"/>
+            <rect x="406" y="66" width="108" height="88"/>
+            <rect x="96" y="166" width="138" height="128"/>
+            <rect x="406" y="166" width="108" height="128"/>
+            <rect x="96" y="306" width="138" height="88"/>
+            <rect x="246" y="306" width="148" height="88"/>
+            <rect x="406" y="306" width="108" height="88"/>
+          </g>
+          <!-- la calle de Vera, resaltada -->
+          <rect x="246" y="166" width="148" height="128" fill="#4A121B" stroke="#E8A33D" stroke-width="2"/>
+          <!-- calles nombradas -->
+          <g fill="#D9C4B4" font-family="Archivo, system-ui, sans-serif" font-size="11" letter-spacing="1.4">
+            <text x="12" y="315">C. DEL PEZ</text>
+            <text x="12" y="175">C. ESPÍRITU SANTO</text>
+            <text x="252" y="446" >CORREDERA ALTA DE SAN PABLO</text>
+          </g>
+          <!-- metro -->
+          <g>
+            <circle cx="556" cy="112" r="15" fill="none" stroke="#E8A33D" stroke-width="2.5"/>
+            <path d="M549 119v-14l7 7 7-7v14" fill="none" stroke="#E8A33D" stroke-width="2.2"/>
+            <text x="533" y="117" text-anchor="end" fill="#E8A33D" font-family="Archivo, system-ui, sans-serif" font-size="11" letter-spacing="1.2">TRIBUNAL</text>
+          </g>
+          <!-- marcador -->
+          <g transform="translate(320 230)">
+            <path d="M0 26s16-14.6 16-25a16 16 0 1 0-32 0c0 10.4 16 25 16 25z" fill="#E8A33D" stroke="#350C13" stroke-width="1.5"/>
+            <circle cx="0" cy="0" r="5.4" fill="#350C13"/>
+            <text x="0" y="-26" text-anchor="middle" fill="#F4EDE2" font-family="Archivo, system-ui, sans-serif" font-size="17" font-weight="800" letter-spacing="2">VERA</text>
+            <text x="0" y="46" text-anchor="middle" fill="#D9C4B4" font-family="Archivo, system-ui, sans-serif" font-size="11" letter-spacing="1.2">ESPÍRITU SANTO, 24</text>
+          </g>
+        </svg>
+        <p class="plano__pie">
+          <a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=40.4265,-3.7036" target="_blank" rel="noopener">Abrir en Google Maps</a>
+          <a class="enlace" href="https://www.google.com/maps/dir/?api=1&amp;destination=40.4265,-3.7036" target="_blank" rel="noopener">Cómo llegar</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= 09 · RESERVAR ========================= -->
+<section class="seccion" id="reservar" data-numero="09" data-surface="oxblood-deep" aria-labelledby="t-reservar">
+  <div class="envoltorio">
+    <div class="cabecera-seccion">
+      <div class="cabecera-seccion__fila">
+        <h2 class="titulo-seccion" id="t-reservar">Reservar</h2>
+        <span class="dato">09</span>
+      </div>
+      <p class="cabecera-seccion__nota">
+        Te confirmamos por teléfono o correo en menos de dos horas dentro del horario de sala.
+        Para hoy mismo, mejor llámanos.
+      </p>
+    </div>
+
+    <div class="reserva">
+      <div class="hoja">
+        <!-- data-endpoint: PENDIENTE DEL CLIENTE.
+             Mientras esté vacío, el formulario valida y abre el correo con la
+             reserva ya redactada. Al poner aquí la URL de tu sistema (Covermanager,
+             Formspree, un endpoint propio…) empieza a enviarse por POST en JSON. -->
+        <form class="formulario" data-formulario-reserva
+              data-endpoint=""
+              data-correo="reservas@veramadrid.es"
+              data-telefono="910 00 00 00"
+              novalidate>
+
+          <h3 class="subtitulo">Hoja de reserva</h3>
+
+          <!-- ================= TRAMPA ANTISPAM (honeypot) =================
+               Fuera del flujo visual y del orden de tabulación, oculta al
+               lector de pantalla. Si llega rellena, la petición se descarta
+               en silencio: ni se envía ni se avisa al robot. -->
+          <div class="trampa" aria-hidden="true">
+            <label for="reserva-apellido2">No rellenes este campo</label>
+            <input class="trampa-campo" type="text" id="reserva-apellido2" name="apellido2"
+                   tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="campos campos--dos">
+            <p class="campo">
+              <label for="reserva-nombre">Nombre y apellidos <span class="campo__req" aria-hidden="true">*</span></label>
+              <input type="text" id="reserva-nombre" name="nombre" required autocomplete="name" placeholder="Marta Ibáñez">
+              <span class="campo__error" role="alert"><svg class="icono icono--pequeno" aria-hidden="true"><use href="#i-alerta"></use></svg></span>
+            </p>
+            <p class="campo">
+              <label for="reserva-telefono">Teléfono <span class="campo__req" aria-hidden="true">*</span></label>
+              <input type="tel" id="reserva-telefono" name="telefono" required autocomplete="tel" inputmode="tel" placeholder="600 00 00 00">
+              <span class="campo__error" role="alert"><svg class="icono icono--pequeno" aria-hidden="true"><use href="#i-alerta"></use></svg></span>
+            </p>
+          </div>
+
+          <p class="campo">
+            <label for="reserva-email">Correo electrónico <span class="campo__req" aria-hidden="true">*</span></label>
+            <input type="email" id="reserva-email" name="email" required autocomplete="email" placeholder="marta@correo.es">
+            <span class="campo__error" role="alert"><svg class="icono icono--pequeno" aria-hidden="true"><use href="#i-alerta"></use></svg></span>
+          </p>
+
+          <div class="campos campos--tres">
+            <p class="campo">
+              <label for="reserva-fecha">Fecha <span class="campo__req" aria-hidden="true">*</span></label>
+              <input type="date" id="reserva-fecha" name="fecha" required>
+              <span class="campo__error" role="alert"><svg class="icono icono--pequeno" aria-hidden="true"><use href="#i-alerta"></use></svg></span>
+            </p>
+            <p class="campo">
+              <label for="reserva-turno">Turno <span class="campo__req" aria-hidden="true">*</span></label>
+              <select id="reserva-turno" name="turno" required>
+                <option value="">Elegir</option>
+                <option>13:30</option><option>14:00</option><option>14:30</option><option>15:00</option>
+                <option>20:00</option><option>20:30</option><option>21:00</option>
+                <option>21:30</option><option>22:00</option>
+              </select>
+              <span class="campo__error" role="alert"><svg class="icono icono--pequeno" aria-hidden="true"><use href="#i-alerta"></use></svg></span>
+            </p>
+            <p class="campo">
+              <label for="reserva-comensales">Comensales <span class="campo__req" aria-hidden="true">*</span></label>
+              <select id="reserva-comensales" name="comensales" required>
+                <option value="">Elegir</option>
+                <option>1</option><option>2</option><option>3</option><option>4</option>
+                <option>5</option><option>6</option><option>7</option><option>8</option>
+                <option>9</option><option>10</option><option value="Más de 10">Más de 10</option>
+              </select>
+              <span class="campo__error" role="alert"><svg class="icono icono--pequeno" aria-hidden="true"><use href="#i-alerta"></use></svg></span>
+            </p>
+          </div>
+
+          <p class="campo__ayuda" data-aviso-grupo hidden>
+            A partir de 9 personas cerramos el menú por teléfono antes de confirmar.
+            Envíanos igual la solicitud y te llamamos nosotros.
+          </p>
+
+          <p class="campo">
+            <label for="reserva-ocasion">Ocasión <span class="dato" style="letter-spacing:.1em">(opcional)</span></label>
+            <select id="reserva-ocasion" name="ocasion">
+              <option value="">Sin especificar</option>
+              <option>Cena de pareja</option>
+              <option>Comida de trabajo</option>
+              <option>Grupo o celebración</option>
+              <option>Afterwork en barra</option>
+              <option>Comida de domingo</option>
+            </select>
+          </p>
+
+          <p class="campo">
+            <label for="reserva-alergias">Alergias e intolerancias <span class="dato" style="letter-spacing:.1em">(opcional)</span></label>
+            <textarea id="reserva-alergias" name="alergias"
+              placeholder="Por ejemplo: celiaquía, alergia a frutos de cáscara, intolerancia a la lactosa…"></textarea>
+            <span class="campo__ayuda">Cuanto antes lo sepamos, mejor lo resolvemos. Sólo lo lee el equipo de cocina y sala.</span>
+          </p>
+
+          <!-- =============== ADENDA DE CONFIDENCIALIDAD ===============
+               Las alergias e intolerancias son datos de salud: categoría
+               especial del art. 9 del RGPD. Requieren consentimiento
+               explícito y separado, y un compromiso claro de confidencialidad. -->
+          <div class="adenda">
+            <svg class="icono icono--pequeno" aria-hidden="true"><use href="#i-candado"></use></svg>
+            <p>
+              <strong>Compromiso de confidencialidad.</strong> Lo que nos cuentes sobre alergias,
+              intolerancias o cualquier condición de salud es un dato de categoría especial
+              (art. 9 RGPD). Sólo lo ven las personas de cocina y sala que preparan y sirven tu mesa,
+              no se usa para publicidad ni se cede a terceros, y se elimina a los 30 días del
+              servicio. Si prefieres no escribirlo aquí, cuéntanoslo por teléfono al llegar.
+            </p>
+          </div>
+
+          <div class="consentimientos">
+            <label class="consentimiento" for="reserva-privacidad">
+              <input type="checkbox" id="reserva-privacidad" name="privacidad" required value="si">
+              <span>
+                He leído y acepto la <a href="privacidad.html" class="enlace" style="text-transform:none;letter-spacing:0;font-size:inherit;font-family:inherit">Política de Privacidad</a>
+                y autorizo el tratamiento de mis datos para gestionar esta reserva.
+                <span class="campo__error" role="alert" style="margin-top:.35rem"><svg class="icono icono--pequeno" aria-hidden="true"><use href="#i-alerta"></use></svg></span>
+              </span>
+            </label>
+
+            <!-- Consentimiento sanitario: aparece sólo si de verdad hay dato de salud -->
+            <label class="consentimiento" for="reserva-salud" data-consent-salud hidden>
+              <input type="checkbox" id="reserva-salud" name="salud" value="si">
+              <span>
+                Autorizo expresamente que Vera trate la información sobre alergias e
+                intolerancias que acabo de facilitar, con la única finalidad de preparar
+                mi comida con seguridad.
+                <span class="campo__error" role="alert" style="margin-top:.35rem"><svg class="icono icono--pequeno" aria-hidden="true"><use href="#i-alerta"></use></svg></span>
+              </span>
+            </label>
+          </div>
+
+          <div class="formulario__aviso" data-aviso data-visible="no" role="status" aria-live="polite">
+            <h3></h3>
+            <p></p>
+          </div>
+
+          <p>
+            <button class="btn btn--solido btn--grande btn--bloque" type="submit" data-enviar>
+              <svg class="icono icono--pequeno btn__girando" aria-hidden="true"><use href="#i-girar"></use></svg>
+              <span class="btn__texto">Solicitar reserva</span>
+            </button>
+          </p>
+        </form>
+      </div>
+
+      <div class="contacto-directo">
+        <h3 class="subtitulo">O directamente</h3>
+        <a class="contacto-directo__linea" href="tel:+34910000000">
+          <svg class="icono" aria-hidden="true"><use href="#i-telefono"></use></svg>
+          <span><span class="dato">Teléfono · lo más rápido</span><b>910 00 00 00</b></span>
+        </a>
+        <a class="contacto-directo__linea" href="mailto:reservas@veramadrid.es">
+          <svg class="icono" aria-hidden="true"><use href="#i-correo"></use></svg>
+          <span><span class="dato">Correo</span><b>reservas@veramadrid.es</b></span>
+        </a>
+        <a class="contacto-directo__linea" href="https://www.google.com/maps/dir/?api=1&amp;destination=40.4265,-3.7036" target="_blank" rel="noopener">
+          <svg class="icono" aria-hidden="true"><use href="#i-pin"></use></svg>
+          <span><span class="dato">Dirección</span><b>Espíritu Santo, 24</b></span>
+        </a>
+
+        <p class="estado sep-arriba-corta" data-estado-vera data-abierto="no">
+          <span class="estado__punto" aria-hidden="true"></span>
+          <span data-estado-texto>Consulta el horario</span>
+        </p>
+
+        <div class="pasos sep-arriba-corta">
+          <h4 class="subtitulo">Qué pasa después</h4>
+          <ol>
+            <li>Recibimos tu solicitud y la cruzamos con el libro de sala.</li>
+            <li>Te llamamos o te escribimos en menos de dos horas dentro del horario de servicio. Si escribes de madrugada, contestamos al abrir.</li>
+            <li>La mesa queda confirmada y te la guardamos 15 minutos. Si vas a llegar tarde, una llamada y no hay problema.</li>
+          </ol>
+        </div>
+
+        <p class="campo__ayuda" style="color:var(--fg-2)">
+          Grupos de más de 8 personas y eventos privados se cierran por teléfono.
+          Para prensa o comercialización, escribe a
+          <a href="mailto:hola@veramadrid.es">hola@veramadrid.es</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================== PIE ============================== -->
+<footer class="pie" data-surface="oxblood-deep">
+  <div class="envoltorio">
+    <div class="pie__rejilla">
+      <div>
+        <p class="pie__marca">Vera</p>
+        <address style="margin-top:1rem">
+          Calle del Espíritu Santo, 24<br>
+          28004 Madrid · Malasaña<br>
+          <a href="tel:+34910000000">910 00 00 00</a> ·
+          <a href="mailto:reservas@veramadrid.es">reservas@veramadrid.es</a>
+        </address>
+        <p class="estado" data-estado-vera data-abierto="no" style="margin-top:1rem">
+          <span class="estado__punto" aria-hidden="true"></span>
+          <span data-estado-texto>Consulta el horario</span>
+        </p>
+      </div>
+
+      <nav aria-labelledby="pie-secciones">
+        <h2 id="pie-secciones">La ficha</h2>
+        <ul>
+          <li><a href="#casa">02 · La casa</a></li>
+          <li><a href="#carta">03 · La carta</a></li>
+          <li><a href="#bodega">04 · La bodega</a></li>
+          <li><a href="#sala">05 · La sala</a></li>
+          <li><a href="#equipo">06 · El equipo</a></li>
+          <li><a href="#voces">07 · Voces</a></li>
+          <li><a href="#visita">08 · La visita</a></li>
+          <li><a href="#reservar">09 · Reservar</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="pie-legal">
+        <h2 id="pie-legal">Legal</h2>
+        <ul>
+          <li><a href="aviso-legal.html">Aviso legal</a></li>
+          <li><a href="privacidad.html">Política de privacidad</a></li>
+          <li><a href="cookies.html">Política de cookies</a></li>
+          <li><button class="cookies__enlace" type="button" data-abrir-cookies style="padding:0">Configurar cookies</button></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="colofon">
+      <span class="dato">Ficha 01 · Vera · Madrid · Edición 2026</span>
+      <span class="dato">Precios con IVA incluido</span>
+      <span class="dato">&copy; 2026 Vera Restauración S.L.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Reserva siempre a un toque en móvil -->
+<a class="btn btn--solido btn--grande reserva-flotante" href="#reservar" data-visible="no">Reservar mesa</a>
+
+<!-- ============================== COOKIES ============================== -->
+<div class="cookies" role="dialog" aria-modal="false" aria-labelledby="cookies-titulo"
+     data-visible="no" data-detalle="no" aria-hidden="true">
+  <div class="cookies__interior">
+    <div class="cookies__texto">
+      <h2 id="cookies-titulo">Cookies</h2>
+      <p>Usamos cookies propias necesarias para que la web funcione, y nos gustaría usar
+      cookies de medición y de publicidad para saber qué páginas se leen y si nuestros
+      anuncios sirven de algo. Tú decides: ninguna de estas últimas se activa hasta que
+      lo autorices. Puedes cambiar de opinión cuando quieras desde el pie de página.
+      Más detalle en la <a href="cookies.html">política de cookies</a>.</p>
+    </div>
+
+    <div class="cookies__acciones">
+      <button class="btn btn--par" type="button" data-consent="todo">Aceptar todo</button>
+      <button class="btn btn--par" type="button" data-consent="nada">Rechazar todo</button>
+      <p class="cookies__mas">
+        <button class="cookies__enlace" type="button" data-consent="detalle"
+                aria-expanded="false" aria-controls="cookies-detalle">Personalizar</button>
+      </p>
+    </div>
+
+    <div class="cookies__detalle" id="cookies-detalle">
+      <div class="cookies__grupo">
+        <label class="interruptor">
+          <input type="checkbox" checked disabled>
+          <span class="interruptor__pista" aria-hidden="true"></span>
+          <span class="interruptor__texto">Necesarias</span>
+        </label>
+        <p>Mantienen la sesión, recuerdan tu decisión sobre cookies y protegen el
+        formulario. No se pueden desactivar porque sin ellas la web no funciona.</p>
+      </div>
+      <div class="cookies__grupo">
+        <label class="interruptor" for="consent-analitica">
+          <input type="checkbox" id="consent-analitica">
+          <span class="interruptor__pista" aria-hidden="true"></span>
+          <span class="interruptor__texto">Medición</span>
+        </label>
+        <p>Nos dicen cuántas personas visitan la web y qué apartados leen, de forma
+        agregada. Nos sirven para saber qué falta en la carta o en el horario.</p>
+      </div>
+      <div class="cookies__grupo">
+        <label class="interruptor" for="consent-marketing">
+          <input type="checkbox" id="consent-marketing">
+          <span class="interruptor__pista" aria-hidden="true"></span>
+          <span class="interruptor__texto">Publicidad</span>
+        </label>
+        <p>Permiten medir si nuestros anuncios traen reservas y mostrarte publicidad
+        más relevante fuera de esta web.</p>
+      </div>
+      <p style="grid-column:1/-1">
+        <button class="btn btn--fantasma" type="button" data-consent="guardar">Guardar mi selección</button>
+      </p>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/vera.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Grabado del oficio de bodega: botellas, sacacorchos, copa de cata y cajón de vino.">
+  <title>Bodega</title>
+  <defs>
+    <pattern id="hb" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0.5" x2="6" y2="0.5" stroke="#1E3A2F" stroke-width="1" stroke-opacity=".42"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="#F4EDE2"/>
+  <rect width="800" height="1000" fill="url(#hb)" opacity=".28"/>
+  <rect x="46" y="46" width="708" height="908" fill="#F4EDE2" stroke="#17110F" stroke-width="2.4"/>
+
+  <!-- tres botellas -->
+  <g stroke="#17110F" stroke-width="3">
+    <path d="M156 828 V536 q0 -40 30 -60 V352 h56 v124 q30 20 30 60 v292 z" fill="#4A121B" fill-opacity=".16"/>
+    <rect x="152" y="596" width="146" height="132" fill="#F4EDE2" stroke-width="2"/>
+    <path d="M186 352 h56 v-34 h-56 z" fill="#4A121B" fill-opacity=".4"/>
+    <path d="M172 640 h106 M172 668 h74 M172 696 h94" stroke-width="1.6" stroke-opacity=".55"/>
+
+    <path d="M330 828 V572 q0 -36 28 -54 V404 h52 v114 q28 18 28 54 v256 z" fill="#1E3A2F" fill-opacity=".16"/>
+    <rect x="326" y="618" width="140" height="118" fill="#F4EDE2" stroke-width="2"/>
+    <path d="M358 404 h52 v-32 h-52 z" fill="#1E3A2F" fill-opacity=".4"/>
+    <path d="M346 656 h100 M346 682 h64 M346 708 h86" stroke-width="1.6" stroke-opacity=".55"/>
+
+    <path d="M498 828 V518 q0 -42 32 -62 V330 h58 v126 q32 20 32 62 v310 z" fill="#4A121B" fill-opacity=".1"/>
+    <rect x="494" y="584" width="152" height="140" fill="#F4EDE2" stroke-width="2"/>
+    <path d="M530 330 h58 v-34 h-58 z" fill="#E8A33D" fill-opacity=".5"/>
+    <path d="M514 630 h112 M514 660 h72 M514 690 h96" stroke-width="1.6" stroke-opacity=".55"/>
+  </g>
+
+  <!-- suelo del cajón -->
+  <g stroke="#17110F" stroke-width="3" fill="none">
+    <path d="M96 828 H704 V912 H96 Z"/>
+    <path d="M96 870 H704" stroke-width="1.4"/>
+    <path d="M232 828 V912 M400 828 V912 M568 828 V912" stroke-width="1.4"/>
+  </g>
+
+  <!-- sacacorchos -->
+  <g stroke="#17110F" stroke-width="3" fill="none">
+    <path d="M636 148 h84" stroke-width="8" stroke-linecap="round"/>
+    <path d="M678 152 V214"/>
+    <path d="M678 214 q-26 12 0 26 q26 14 0 28 q-26 12 0 26 q26 14 0 26 q-26 12 0 26"/>
+  </g>
+
+  <!-- copa de cata -->
+  <g stroke="#17110F" stroke-width="3" fill="none">
+    <path d="M104 172 q0 118 62 132 v96" />
+    <path d="M228 172 q0 118 -62 132"/>
+    <path d="M104 172 h124"/>
+    <path d="M124 400 h84"/>
+    <path d="M120 246 q46 34 92 0 q-14 46 -46 46 q-32 0 -46 -46 z" fill="#4A121B" fill-opacity=".35" stroke="none"/>
+  </g>
+</svg>
