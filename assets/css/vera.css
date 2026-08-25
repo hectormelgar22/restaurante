@@ -464,10 +464,14 @@ a:hover { text-decoration-thickness: 2px; }
   white-space: nowrap;
   color: var(--bone-2);
 }
+.estado {
+  transition: color var(--dur-micro) ease;
+}
 .estado__punto {
   width: .5rem; height: .5rem; flex: none;
   background: var(--fg-2);
   border-radius: 50%;
+  transition: background-color var(--dur-micro) ease, box-shadow var(--dur-micro) ease;
 }
 .estado[data-abierto="si"] { color: var(--saffron); }
 .estado[data-abierto="si"] .estado__punto { background: var(--saffron); }
@@ -629,10 +633,28 @@ a:hover { text-decoration-thickness: 2px; }
 .ficha__veredicto { padding-block: clamp(.875rem, 2.4vw, 1.5rem); color: var(--ink); }
 .ficha__veredicto b { font-style: normal; font-weight: 700; }
 
-.ficha__cuerpo { display: grid; gap: clamp(1.25rem, 3vw, 2.5rem); }
+/* En móvil la lámina va justo bajo el veredicto, no al final: la foto es
+   lo que decide, y en un teléfono tiene que entrar en el primer barrido. */
+.ficha__cuerpo { display: grid; gap: clamp(1rem, 2.6vw, 1.75rem); }
 
 @media (min-width: 56rem) {
-  .ficha__cuerpo { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: start; }
+  .ficha__cuerpo {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    column-gap: clamp(1.5rem, 3vw, 2.5rem);
+    grid-template-areas:
+      "veredicto lamina"
+      "simbolos  lamina"
+      "estado    lamina"
+      "acciones  lamina";
+    align-items: start;
+  }
+  .ficha__veredicto { grid-area: veredicto; }
+  .simbolos         { grid-area: simbolos; }
+  .ficha__estado    { grid-area: estado; }
+  .ficha__acciones  { grid-area: acciones; }
+  .ficha__lamina    { grid-area: lamina; align-self: stretch; display: grid; grid-template-rows: 1fr auto; }
+  .ficha__lamina picture { height: 100%; }
+  .ficha__lamina img { height: 100%; object-fit: cover; }
 }
 
 /* La banda de símbolos: la gramática rígida de la guía, dibujada a mano */
@@ -696,15 +718,11 @@ a:hover { text-decoration-thickness: 2px; }
   .ficha__acciones { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
 }
 
-.ficha__lamina { display: none; }
-@media (min-width: 56rem) {
-  .ficha__lamina { display: block; }
-  .ficha__lamina img { width: 100%; border: 1px solid var(--rule-strong); }
-  .ficha__pie-lamina {
-    display: flex; justify-content: space-between; gap: var(--s3);
-    padding-top: var(--s2);
-    font-size: .625rem; letter-spacing: .14em;
-  }
+.ficha__pie-lamina {
+  display: flex; justify-content: space-between; gap: var(--s3);
+  padding-top: var(--s2); margin-top: var(--s2);
+  border-top: 1px solid var(--rule);
+  font-size: .625rem; letter-spacing: .14em;
 }
 
 /* El reclamo de continuar: la entrada siguiente asomando */
@@ -802,7 +820,73 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 figure { margin: 0; }
-.lamina img { width: 100%; border: 1px solid var(--rule-strong); background: var(--paper-2); }
+
+/* ---- LÁMINAS FOTOGRÁFICAS -------------------------------------------
+   Una sola pieza para toda la fotografía del sitio: marco impreso, el
+   recorte lo hace el contenedor y la imagen se mueve dentro de él. */
+.lamina picture,
+.plato__foto picture,
+.equipo picture,
+.ficha__lamina picture,
+.banda__marco {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-2);
+  position: relative;
+}
+.lamina img,
+.plato__foto img,
+.equipo img,
+.ficha__lamina img {
+  width: 100%;
+  display: block;
+  border: 0;
+}
+
+/* El revelado: la lámina se imprime de arriba abajo al entrar en pantalla,
+   con la misma gramática que el pase de la portada. Sin librerías, sin JS
+   y fuera del hilo principal. El contenido es visible si no hay soporte. */
+@keyframes revelar-lamina {
+  from { clip-path: inset(0 0 100% 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+@keyframes asentar-lamina {
+  from { transform: scale(1.09); }
+  to   { transform: scale(1); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lamina picture,
+    .equipo picture,
+    .banda__marco {
+      animation: revelar-lamina linear both;
+      animation-timeline: view();
+      animation-range: entry 12% cover 30%;
+    }
+    .lamina picture img,
+    .equipo picture img,
+    .banda__marco img {
+      animation: asentar-lamina linear both;
+      animation-timeline: view();
+      animation-range: entry 12% cover 46%;
+    }
+  }
+}
+
+/* En escritorio la foto respira al pasar el ratón; en táctil, nada.
+   Usa la propiedad `scale` y no `transform`: así se compone con la
+   animación de revelado en vez de pelearse con ella. */
+@media (hover: hover) and (pointer: fine) {
+  .lamina picture img,
+  .equipo picture img {
+    transition: scale 620ms var(--ease-out);
+  }
+  .lamina:hover picture img,
+  .equipo li:hover picture img { scale: 1.035; }
+}
+
 .lamina figcaption {
   display: flex; justify-content: space-between; gap: var(--s3);
   padding-top: var(--s2);
@@ -812,6 +896,61 @@ figure { margin: 0; }
   color: var(--fg-2);
   border-top: 1px solid var(--rule);
   margin-top: var(--s2);
+}
+
+/* --------------------------------- LA BANDA A SANGRE (el pase) ------
+   El respiro del scroll: una lámina a todo ancho entre dos pasajes
+   densos. Es el único sitio donde hay texto sobre foto, y por eso lleva
+   su velo: sin él, el contraste depende de la imagen. */
+.banda {
+  background: var(--oxblood-deep);
+  color: var(--paper);
+  --fg: var(--paper); --fg-2: var(--bone-2); --focus: var(--saffron);
+  position: relative;
+}
+.banda__marco {
+  border: 0;
+  aspect-ratio: 21 / 9;
+  min-height: 20rem;
+  max-height: 78vh;
+}
+.banda__marco img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.banda__velo {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to top, rgba(30, 6, 11, .92) 0%, rgba(30, 6, 11, .55) 34%, rgba(30, 6, 11, .06) 68%);
+  pointer-events: none;
+}
+.banda__texto {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding-block: var(--gutter) clamp(1.5rem, 3vw, 2.75rem);
+}
+/* Misma caja que .envoltorio: la cita tiene que caer en la misma
+   vertical que el resto de la página, no en el borde del viewport. */
+.banda__interior {
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: grid;
+  gap: var(--s3);
+}
+.banda__cita {
+  font-family: var(--font-text);
+  font-style: italic;
+  font-size: clamp(1.375rem, 1rem + 2vw, 2.75rem);
+  line-height: 1.22;
+  letter-spacing: -.012em;
+  max-width: 24ch;
+  text-wrap: balance;
+}
+.banda__firma { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); }
+.banda__pie {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s3);
+  max-width: var(--shell); margin-inline: auto;
+  padding: var(--s3) var(--gutter) var(--s5);
+  border-top: 1px solid rgba(244,237,226,.22);
+  margin-top: 0;
 }
 
 /* ------------------------------------------------- 8. LA CARTA */
@@ -894,8 +1033,14 @@ figure { margin: 0; }
 /* Sin JS el lomo no es un control: no debe parecerlo. */
 html:not(.js) .plato__lomo { cursor: default; }
 html:not(.js) .plato__pomo { display: none; }
+/* La foto del plato: lo que la promoción «de cara» prometía y antes no
+   cumplía. Sólo se descarga la del plato abierto, porque es lazy y el
+   resto de paneles están plegados. */
+.plato__foto picture { aspect-ratio: 4 / 3; }
+.plato__foto img { width: 100%; height: 100%; object-fit: cover; }
+
 @media (min-width: 44rem) {
-  .plato__contenido { grid-template-columns: minmax(0, 1fr) 14rem; align-items: start; }
+  .plato__contenido { grid-template-columns: 16rem minmax(0, 1fr) 12rem; align-items: start; }
   /* La guía de puntos de una carta impresa: lleva el ojo del plato al precio */
   .plato__lomo > span:first-child {
     display: flex;
@@ -1045,6 +1190,15 @@ html:not(.js) .plato__pomo { display: none; }
   display: flex; align-items: center; gap: var(--s3);
   margin-top: var(--s3);
 }
+/* Banda de botelleros sobre el raíl: da fondo y escala a la sección */
+.bodega__banda { margin-bottom: clamp(2rem, 4vw, 3rem); }
+.bodega__banda picture { aspect-ratio: 16 / 5; border-color: rgba(244,237,226,.3); }
+.bodega__banda img { width: 100%; height: 100%; object-fit: cover; }
+.bodega__banda figcaption {
+  display: flex; justify-content: space-between; gap: var(--s3);
+  padding-top: var(--s2); margin-top: var(--s2);
+  border-top: 1px solid var(--rule);
+}
 
 /* -------------------------------------------- 10. LA SALA / OCASIONES */
 
@@ -1097,7 +1251,8 @@ html:not(.js) .plato__pomo { display: none; }
 }
 .equipo__cargo { margin-top: .2rem; }
 .equipo__linea { margin-top: var(--s3); font-size: 1rem; line-height: 1.5; color: var(--fg); }
-.equipo img { width: 100%; border: 1px solid var(--rule-strong); background: var(--paper-2); }
+.equipo picture { aspect-ratio: 4 / 5; }
+.equipo img { width: 100%; height: 100%; object-fit: cover; border: 0; }
 
 /* ------------------------------------------------- 12. VOCES */
 
@@ -1278,6 +1433,17 @@ html:not(.js) .plato__pomo { display: none; }
 .adenda p { font-size: .9375rem; line-height: 1.5; }
 .adenda strong { font-weight: 700; }
 
+/* Los bloques condicionales no se teletransportan. Al quitarse `hidden`
+   el selector empieza a casar y la animación corre una sola vez. */
+@keyframes aparecer-bloque {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: none; }
+}
+[data-consent-salud]:not([hidden]),
+[data-aviso-grupo]:not([hidden]) {
+  animation: aparecer-bloque 300ms var(--ease-out) both;
+}
+
 .consentimientos { display: grid; gap: var(--s4); padding-top: var(--s2); }
 .consentimiento {
   display: grid;
@@ -1315,14 +1481,18 @@ html:not(.js) .plato__pomo { display: none; }
 .consentimiento span { font-size: .9375rem; line-height: 1.5; }
 .consentimiento[data-error="si"] input[type="checkbox"] { border-color: var(--oxblood); border-width: 2.5px; background: rgba(74,18,27,.08); }
 
-/* Mismo tratamiento que la adenda: recuadro completo, no pestaña lateral */
-.formulario__aviso {
-  display: none;
+/* Mismo tratamiento que la adenda: recuadro completo, no pestaña lateral.
+   Y aparece desplegándose, no de golpe: es justo donde está mirando quien
+   acaba de pulsar enviar. */
+.formulario__aviso { display: none; }
+.formulario__aviso[data-visible="si"] {
+  display: grid;
+  gap: var(--s2);
   border: 1.5px solid var(--oxblood);
   padding: var(--s4);
   background: rgba(74,18,27,.06);
+  animation: aparecer-bloque 300ms var(--ease-out) both;
 }
-.formulario__aviso[data-visible="si"] { display: grid; gap: var(--s2); }
 .formulario__aviso[data-tono="bien"] { border-color: var(--bottle); background: rgba(30,58,47,.07); }
 .formulario__aviso h3 {
   font-size: 1.0625rem; text-transform: uppercase;

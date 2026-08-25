@@ -398,12 +398,25 @@ finish review, the verdict, and DESIGN.md
       <hr class="regla regla--fina pase pase--regla" style="--i:1">
 
       <div class="ficha__cuerpo">
-        <div>
           <p class="veredicto ficha__veredicto pase" style="--i:2">
             Cocina de barrio hecha en serio: producto de mercado, brasa y arroz,
             noventa vinos que no vas a encontrar en el supermercado y
             <b>mantel de papel</b>. Se viene a comer bien, no a comportarse bien.
           </p>
+
+          <figure class="ficha__lamina pase--placa">
+            <picture>
+              <source type="image/avif" srcset="assets/img/hero-mesa-560.avif 560w, assets/img/hero-mesa-1120.avif 1120w" sizes="(min-width: 56rem) 34vw, 92vw">
+              <source type="image/webp" srcset="assets/img/hero-mesa-560.webp 560w, assets/img/hero-mesa-1120.webp 1120w" sizes="(min-width: 56rem) 34vw, 92vw">
+              <img src="assets/img/hero-mesa-1120.jpg" width="1120" height="1120"
+                   decoding="async" fetchpriority="high"
+                   alt="Mesa puesta de Vera al anochecer: cubiertos sobre servilleta de tela, un vaso corto y una copa de vino sobre la madera oscura.">
+            </picture>
+            <figcaption class="ficha__pie-lamina">
+              <span class="dato">Lám. I · Mesa 07</span>
+              <span class="dato">Servicio de noche</span>
+            </figcaption>
+          </figure>
 
           <ul class="simbolos">
             <li class="simbolo pase" style="--i:3">
@@ -438,7 +451,7 @@ finish review, the verdict, and DESIGN.md
             </li>
           </ul>
 
-          <p class="estado estado--tinta pase sep-arriba-corta" style="--i:9" data-estado-vera data-abierto="no">
+          <p class="estado estado--tinta ficha__estado pase sep-arriba-corta" style="--i:9" data-estado-vera data-abierto="no">
             <span class="estado__punto" aria-hidden="true"></span>
             <span data-estado-texto>Consulta el horario</span>
           </p>
@@ -447,19 +460,6 @@ finish review, the verdict, and DESIGN.md
             <a class="btn btn--solido btn--grande pase" style="--i:10" href="#reservar">Reservar mesa</a>
             <a class="btn btn--fantasma btn--grande pase" style="--i:10" href="#carta">Ver la carta</a>
           </div>
-        </div>
-
-        <figure class="ficha__lamina pase--placa">
-          <!-- Encima del pliegue: se carga de inmediato, sin lazy.
-               SUSTITUCIÓN: ver README.md § Fotografía. -->
-          <img src="assets/art/sala-mesa.svg" width="1000" height="1000"
-               decoding="async" fetchpriority="low"
-               alt="Grabado cenital de una mesa de Vera puesta sobre mantel de papel: plato, cubiertos, copa y panera.">
-          <figcaption class="ficha__pie-lamina">
-            <span class="dato">Lám. I · Mesa 07</span>
-            <span class="dato">Mantel de papel</span>
-          </figcaption>
-        </figure>
       </div>
     </article>
 
@@ -539,15 +539,11 @@ finish review, the verdict, and DESIGN.md
     <div class="casa__laminas">
       <figure class="lamina">
         <picture>
-          <!-- SUSTITUCIÓN por fotografía real. Sube las variantes a assets/img/ y
-               descomenta estas dos líneas: el navegador servirá WebP/AVIF y sólo
-               caerá al SVG si no las soporta. Instrucciones en README.md.
           <source type="image/avif" srcset="assets/img/comedor-800.avif 800w, assets/img/comedor-1600.avif 1600w" sizes="(min-width: 48rem) 55vw, 92vw">
           <source type="image/webp" srcset="assets/img/comedor-800.webp 800w, assets/img/comedor-1600.webp 1600w" sizes="(min-width: 48rem) 55vw, 92vw">
-          -->
-          <img src="assets/art/sala-comedor.svg" width="1200" height="900"
+          <img src="assets/img/comedor-1600.jpg" width="1600" height="1200"
                loading="lazy" decoding="async"
-               alt="Grabado del comedor de Vera: banco corrido a lo largo de la pared, tres mesas redondas y lámparas colgantes encendidas.">
+               alt="El comedor de Vera lleno al final del servicio: mesas de madera, sillas de anea y lámparas bajas encendidas.">
         </picture>
         <figcaption>
           <span>Lám. II · El comedor</span>
@@ -557,13 +553,11 @@ finish review, the verdict, and DESIGN.md
 
       <figure class="lamina">
         <picture>
-          <!--
           <source type="image/avif" srcset="assets/img/barra-600.avif 600w, assets/img/barra-1200.avif 1200w" sizes="(min-width: 48rem) 38vw, 92vw">
           <source type="image/webp" srcset="assets/img/barra-600.webp 600w, assets/img/barra-1200.webp 1200w" sizes="(min-width: 48rem) 38vw, 92vw">
-          -->
-          <img src="assets/art/sala-barra.svg" width="900" height="1200"
+          <img src="assets/img/barra-1200.jpg" width="1200" height="1600"
                loading="lazy" decoding="async"
-               alt="Grabado de la barra de Vera: estantería con botellas, copas colgadas y tres taburetes.">
+               alt="La barra de Vera antes de abrir, con la estantería de botellas iluminada por detrás.">
         </picture>
         <figcaption>
           <span>Lám. III · La barra</span>
@@ -572,6 +566,34 @@ finish review, the verdict, and DESIGN.md
       </figure>
     </div>
   </div>
+</section>
+
+<!-- ===================== BANDA A SANGRE · EL PASE ===================== -->
+<section class="banda" aria-labelledby="t-banda">
+  <h2 class="oculto-visual" id="t-banda">La sala al final del servicio</h2>
+  <div class="banda__marco">
+    <picture>
+      <source type="image/avif" srcset="assets/img/pausa-1400.avif 1400w, assets/img/pausa-2400.avif 2400w" sizes="100vw">
+      <source type="image/webp" srcset="assets/img/pausa-1400.webp 1400w, assets/img/pausa-2400.webp 2400w" sizes="100vw">
+      <img src="assets/img/pausa-2400.jpg" width="2400" height="1030"
+           loading="lazy" decoding="async"
+           alt="El pasillo del comedor de Vera a última hora, con las luces bajas y la sala todavía puesta.">
+    </picture>
+    <div class="banda__velo" aria-hidden="true"></div>
+    <div class="banda__texto">
+      <div class="banda__interior">
+        <p class="banda__cita">«Si el género es bueno, hay que tocarlo poco.»</p>
+        <p class="banda__firma">
+          <span class="dato">Nerea Ibarra</span>
+          <span class="dato">Jefa de cocina</span>
+        </p>
+      </div>
+    </div>
+  </div>
+  <p class="banda__pie">
+    <span class="dato">Lám. IV · La sala, 23:40</span>
+    <span class="dato">Último pase de un jueves</span>
+  </p>
 </section>
 
 <!-- ========================= 03 · LA CARTA ========================= -->
@@ -605,6 +627,14 @@ finish review, the verdict, and DESIGN.md
           </button>
           <div class="plato__panel" id="p-01"><div>
             <div class="plato__contenido">
+              <figure class="plato__foto">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/p-tomate-800.avif" sizes="(min-width: 44rem) 16rem, 92vw">
+                  <source type="image/webp" srcset="assets/img/p-tomate-800.webp" sizes="(min-width: 44rem) 16rem, 92vw">
+                  <img src="assets/img/p-tomate-800.jpg" width="800" height="600" loading="lazy" decoding="async"
+                       alt="Tomate de secano en dos cortes con anchoa del Cantábrico, aceite de arbequina y hojas de albahaca.">
+                </picture>
+              </figure>
               <p class="plato__descripcion">Tomate de secano de Barbastro en dos cortes, anchoa 00 de Santoña
                 curada ocho meses, aceite de arbequina y albahaca del huerto. De junio a octubre; el resto del
                 año se sustituye por tomate en conserva de la casa.</p>
@@ -624,6 +654,14 @@ finish review, the verdict, and DESIGN.md
           </button>
           <div class="plato__panel" id="p-02"><div>
             <div class="plato__contenido">
+              <figure class="plato__foto">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/p-croquetas-800.avif" sizes="(min-width: 44rem) 16rem, 92vw">
+                  <source type="image/webp" srcset="assets/img/p-croquetas-800.webp" sizes="(min-width: 44rem) 16rem, 92vw">
+                  <img src="assets/img/p-croquetas-800.jpg" width="800" height="600" loading="lazy" decoding="async"
+                       alt="Cinco croquetas de jamón ibérico recién fritas, doradas, servidas en plato alargado.">
+                </picture>
+              </figure>
               <p class="plato__descripcion">Cinco unidades. Bechamel de leche cruda reposada 24 horas, jamón
                 ibérico de bellota picado a cuchillo y pan rallado de hogaza del día anterior. La receta no ha
                 cambiado desde 2019 y no va a cambiar.</p>
@@ -643,6 +681,14 @@ finish review, the verdict, and DESIGN.md
           </button>
           <div class="plato__panel" id="p-03"><div>
             <div class="plato__contenido">
+              <figure class="plato__foto">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/p-tartar-800.avif" sizes="(min-width: 44rem) 16rem, 92vw">
+                  <source type="image/webp" srcset="assets/img/p-tartar-800.webp" sizes="(min-width: 44rem) 16rem, 92vw">
+                  <img src="assets/img/p-tartar-800.jpg" width="800" height="600" loading="lazy" decoding="async"
+                       alt="Steak tartar de vaca vieja aliñado en sala, con la yema entera encima y pan tostado al lado.">
+                </picture>
+              </figure>
               <p class="plato__descripcion">Lomo de vaca rubia gallega de nueve años, cortado a cuchillo al
                 momento. Se aliña en sala delante de la mesa; el punto de mostaza y de picante se ajusta a
                 gusto. Con patata soufflé hecha al pase.</p>
@@ -665,6 +711,14 @@ finish review, the verdict, and DESIGN.md
           </button>
           <div class="plato__panel" id="p-04"><div>
             <div class="plato__contenido">
+              <figure class="plato__foto">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/p-alcachofas-800.avif" sizes="(min-width: 44rem) 16rem, 92vw">
+                  <source type="image/webp" srcset="assets/img/p-alcachofas-800.webp" sizes="(min-width: 44rem) 16rem, 92vw">
+                  <img src="assets/img/p-alcachofas-800.jpg" width="800" height="600" loading="lazy" decoding="async"
+                       alt="Alcachofas confitadas y terminadas a la plancha, con papada ibérica y avellana picada.">
+                </picture>
+              </figure>
               <p class="plato__descripcion">Alcachofa de Tudela confitada en su aceite y terminada a la
                 plancha, papada curada en casa seis semanas y avellana de Reus tostada. Se puede pedir sin
                 papada y sigue funcionando.</p>
@@ -684,6 +738,14 @@ finish review, the verdict, and DESIGN.md
           </button>
           <div class="plato__panel" id="p-05"><div>
             <div class="plato__contenido">
+              <figure class="plato__foto">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/p-ensaladilla-800.avif" sizes="(min-width: 44rem) 16rem, 92vw">
+                  <source type="image/webp" srcset="assets/img/p-ensaladilla-800.webp" sizes="(min-width: 44rem) 16rem, 92vw">
+                  <img src="assets/img/p-ensaladilla-800.jpg" width="800" height="600" loading="lazy" decoding="async"
+                       alt="Ensaladilla de bonito con patata de Álava y encurtidos de la casa, en fuente para compartir.">
+                </picture>
+              </figure>
               <p class="plato__descripcion">Patata de Álava cocida entera y pelada en caliente, bonito del
                 norte en aceite, mayonesa de huevo campero y los encurtidos que salgan esa semana del bote.
                 Sale fría de verdad, no del frigorífico.</p>
@@ -706,6 +768,14 @@ finish review, the verdict, and DESIGN.md
           </button>
           <div class="plato__panel" id="p-06"><div>
             <div class="plato__contenido">
+              <figure class="plato__foto">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/p-burrata-800.avif" sizes="(min-width: 44rem) 16rem, 92vw">
+                  <source type="image/webp" srcset="assets/img/p-burrata-800.webp" sizes="(min-width: 44rem) 16rem, 92vw">
+                  <img src="assets/img/p-burrata-800.jpg" width="800" height="600" loading="lazy" decoding="async"
+                       alt="Burrata de Puglia entera sobre plato blanco, con higos asados y un hilo de aceite de Baena.">
+                </picture>
+              </figure>
               <p class="plato__descripcion">Burrata entera de 250 g que llega los martes y los viernes,
                 higos asados con miel de romero y aceite de picual de Baena. Con pan de masa madre tostado.</p>
               <dl class="tabla-datos plato__meta">
@@ -732,6 +802,14 @@ finish review, the verdict, and DESIGN.md
           </button>
           <div class="plato__panel" id="p-11"><div>
             <div class="plato__contenido">
+              <figure class="plato__foto">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/p-lubina-800.avif" sizes="(min-width: 44rem) 16rem, 92vw">
+                  <source type="image/webp" srcset="assets/img/p-lubina-800.webp" sizes="(min-width: 44rem) 16rem, 92vw">
+                  <img src="assets/img/p-lubina-800.jpg" width="800" height="600" loading="lazy" decoding="async"
+                       alt="Lubina salvaje hecha entera a la brasa de encina, con hinojo escabechado y su beurre blanc.">
+                </picture>
+              </figure>
               <p class="plato__descripcion">Lubina de anzuelo de entre 1,2 y 1,8 kg, según lo que entre en
                 lonja. Se hace entera a la brasa de encina y se desespina en sala. Hinojo escabechado y una
                 beurre blanc montada con txakoli de Getaria. Si sólo vas a pedir un plato, pide este.</p>
@@ -754,6 +832,14 @@ finish review, the verdict, and DESIGN.md
           </button>
           <div class="plato__panel" id="p-12"><div>
             <div class="plato__contenido">
+              <figure class="plato__foto">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/p-arroz-800.avif" sizes="(min-width: 44rem) 16rem, 92vw">
+                  <source type="image/webp" srcset="assets/img/p-arroz-800.webp" sizes="(min-width: 44rem) 16rem, 92vw">
+                  <img src="assets/img/p-arroz-800.jpg" width="800" height="600" loading="lazy" decoding="async"
+                       alt="Arroz meloso de carabinero en la paella, con el azafrán tiñendo el grano y las cabezas encima.">
+                </picture>
+              </figure>
               <p class="plato__descripcion">Mínimo dos personas; el precio es por persona. Arroz bomba de
                 Calasparra, fondo de cabezas de carabinero reducido cuatro horas y azafrán de La Mancha.
                 Tarda 22 minutos desde que se pide: conviene encargarlo al sentarse.</p>
@@ -777,6 +863,14 @@ finish review, the verdict, and DESIGN.md
           </button>
           <div class="plato__panel" id="p-13"><div>
             <div class="plato__contenido">
+              <figure class="plato__foto">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/p-presa-800.avif" sizes="(min-width: 44rem) 16rem, 92vw">
+                  <source type="image/webp" srcset="assets/img/p-presa-800.webp" sizes="(min-width: 44rem) 16rem, 92vw">
+                  <img src="assets/img/p-presa-800.jpg" width="800" height="600" loading="lazy" decoding="async"
+                       alt="Presa ibérica de bellota a la brasa, cortada al bies y servida con puré ahumado.">
+                </picture>
+              </figure>
               <p class="plato__descripcion">Presa de bellota de Jabugo a la brasa, servida al punto salvo que
                 se pida otra cosa. Puré de patata ahumado con sarmiento y pimientos de cristal de Lodosa
                 confitados. 220 g.</p>
@@ -799,6 +893,14 @@ finish review, the verdict, and DESIGN.md
           </button>
           <div class="plato__panel" id="p-14"><div>
             <div class="plato__contenido">
+              <figure class="plato__foto">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/p-merluza-800.avif" sizes="(min-width: 44rem) 16rem, 92vw">
+                  <source type="image/webp" srcset="assets/img/p-merluza-800.webp" sizes="(min-width: 44rem) 16rem, 92vw">
+                  <img src="assets/img/p-merluza-800.jpg" width="800" height="600" loading="lazy" decoding="async"
+                       alt="Lomo de merluza de pincho al pilpil, con la salsa montada con la gelatina de sus espinas.">
+                </picture>
+              </figure>
               <p class="plato__descripcion">Lomo de merluza de pincho de Celeiro, hecho a baja temperatura y
                 terminado en la cazuela con un pilpil montado con la gelatina de sus propias espinas. Sin
                 harina, sin nata y sin atajos.</p>
@@ -818,6 +920,14 @@ finish review, the verdict, and DESIGN.md
           </button>
           <div class="plato__panel" id="p-15"><div>
             <div class="plato__contenido">
+              <figure class="plato__foto">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/p-canelon-800.avif" sizes="(min-width: 44rem) 16rem, 92vw">
+                  <source type="image/webp" srcset="assets/img/p-canelon-800.webp" sizes="(min-width: 44rem) 16rem, 92vw">
+                  <img src="assets/img/p-canelon-800.jpg" width="800" height="600" loading="lazy" decoding="async"
+                       alt="Canelones de pasta fresca gratinados en cazuela, con la bechamel dorada por encima.">
+                </picture>
+              </figure>
               <p class="plato__descripcion">Dos canelones de pasta fresca hecha en casa, relleno de pollo de
                 corral asado y desmenuzado, bechamel ligera y trufa de verano rallada al pase. El plato que
                 más se repite entre semana.</p>
@@ -840,6 +950,14 @@ finish review, the verdict, and DESIGN.md
           </button>
           <div class="plato__panel" id="p-16"><div>
             <div class="plato__contenido">
+              <figure class="plato__foto">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/p-coliflor-800.avif" sizes="(min-width: 44rem) 16rem, 92vw">
+                  <source type="image/webp" srcset="assets/img/p-coliflor-800.webp" sizes="(min-width: 44rem) 16rem, 92vw">
+                  <img src="assets/img/p-coliflor-800.jpg" width="800" height="600" loading="lazy" decoding="async"
+                       alt="Coliflor entera asada dos horas y terminada a la brasa, con tahini y granos de granada.">
+                </picture>
+              </figure>
               <p class="plato__descripcion">Coliflor entera asada dos horas a baja temperatura y terminada a
                 la brasa, tahini de sésamo tostado, granada y menta. Es un principal de verdad, no una
                 guarnición con nombre largo.</p>
@@ -867,6 +985,14 @@ finish review, the verdict, and DESIGN.md
           </button>
           <div class="plato__panel" id="p-21"><div>
             <div class="plato__contenido">
+              <figure class="plato__foto">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/p-torrija-800.avif" sizes="(min-width: 44rem) 16rem, 92vw">
+                  <source type="image/webp" srcset="assets/img/p-torrija-800.webp" sizes="(min-width: 44rem) 16rem, 92vw">
+                  <img src="assets/img/p-torrija-800.jpg" width="800" height="600" loading="lazy" decoding="async"
+                       alt="Torrija de brioche caramelizada en la plancha, con su bola de helado de leche merengada.">
+                </picture>
+              </figure>
               <p class="plato__descripcion">Brioche de la casa empapado 12 horas en leche infusionada con
                 canela y piel de limón, caramelizado en la plancha al pase. Helado de leche merengada hecho
                 aquí. Es el postre por el que la gente vuelve.</p>
@@ -888,6 +1014,14 @@ finish review, the verdict, and DESIGN.md
           </button>
           <div class="plato__panel" id="p-22"><div>
             <div class="plato__contenido">
+              <figure class="plato__foto">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/p-queso-800.avif" sizes="(min-width: 44rem) 16rem, 92vw">
+                  <source type="image/webp" srcset="assets/img/p-queso-800.webp" sizes="(min-width: 44rem) 16rem, 92vw">
+                  <img src="assets/img/p-queso-800.jpg" width="800" height="600" loading="lazy" decoding="async"
+                       alt="Tarta de queso de La Vera cuajada al horno, con la superficie tostada y el centro cremoso.">
+                </picture>
+              </figure>
               <p class="plato__descripcion">Con queso de cabra de la comarca de La Vera curado ocho semanas,
                 que le da la punta salada. Cuajada al horno y servida templada, no fría.</p>
               <dl class="tabla-datos plato__meta">
@@ -907,6 +1041,14 @@ finish review, the verdict, and DESIGN.md
           </button>
           <div class="plato__panel" id="p-23"><div>
             <div class="plato__contenido">
+              <figure class="plato__foto">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/p-sorbete-800.avif" sizes="(min-width: 44rem) 16rem, 92vw">
+                  <source type="image/webp" srcset="assets/img/p-sorbete-800.webp" sizes="(min-width: 44rem) 16rem, 92vw">
+                  <img src="assets/img/p-sorbete-800.jpg" width="800" height="600" loading="lazy" decoding="async"
+                       alt="Sorbete de limón y albahaca en copa fría, con la ralladura de cítrico por encima.">
+                </picture>
+              </figure>
               <p class="plato__descripcion">Limón de Vélez y albahaca fresca. Sin lácteos, sin gluten y sin
                 azúcar añadido más allá del imprescindible. La salida honesta después del arroz.</p>
               <dl class="tabla-datos plato__meta">
@@ -959,6 +1101,20 @@ finish review, the verdict, and DESIGN.md
         la carta completa está en la mesa y cambia cada mes.
       </p>
     </div>
+
+    <figure class="lamina bodega__banda">
+      <picture>
+        <source type="image/avif" srcset="assets/img/bodega-800.avif 800w, assets/img/bodega-1600.avif 1600w" sizes="100vw">
+        <source type="image/webp" srcset="assets/img/bodega-800.webp 800w, assets/img/bodega-1600.webp 1600w" sizes="100vw">
+        <img src="assets/img/bodega-1600.jpg" width="1600" height="1200"
+             loading="lazy" decoding="async"
+             alt="Botellero de Vera visto de frente, con las bases de las botellas alineadas en la madera oscura.">
+      </picture>
+      <figcaption>
+        <span class="dato">Lám. V · El botellero</span>
+        <span class="dato">90 referencias · 52 de pequeño productor</span>
+      </figcaption>
+    </figure>
 
     <div class="bodega__rail" data-rail tabindex="0" role="group" aria-label="Selección de vinos, desplazable en horizontal">
       <article class="etiqueta">
@@ -1106,36 +1262,30 @@ finish review, the verdict, and DESIGN.md
     <div class="galeria">
       <figure class="lamina">
         <picture>
-          <!--
-          <source type="image/avif" srcset="assets/img/sala-1-600.avif 600w, assets/img/sala-1-1200.avif 1200w" sizes="(min-width: 48rem) 40vw, 92vw">
-          <source type="image/webp" srcset="assets/img/sala-1-600.webp 600w, assets/img/sala-1-1200.webp 1200w" sizes="(min-width: 48rem) 40vw, 92vw">
-          -->
-          <img src="assets/art/sala-comedor.svg" width="1200" height="900" loading="lazy" decoding="async"
-               alt="El comedor de Vera visto desde la entrada, con el banco corrido a la derecha.">
+          <source type="image/avif" srcset="assets/img/sala-banco-700.avif 700w, assets/img/sala-banco-1400.avif 1400w" sizes="(min-width: 48rem) 40vw, 92vw">
+          <source type="image/webp" srcset="assets/img/sala-banco-700.webp 700w, assets/img/sala-banco-1400.webp 1400w" sizes="(min-width: 48rem) 40vw, 92vw">
+          <img src="assets/img/sala-banco-1400.jpg" width="1400" height="1050" loading="lazy" decoding="async"
+               alt="El banco corrido del comedor, con las mesas puestas y plantas junto a la pared.">
         </picture>
-        <figcaption><span>Lám. IV · Comedor</span><span>62 dB en sala llena</span></figcaption>
+        <figcaption><span>Lám. VI · Banco corrido</span><span>62 dB en sala llena</span></figcaption>
       </figure>
       <figure class="lamina">
         <picture>
-          <!--
-          <source type="image/avif" srcset="assets/img/sala-2-600.avif 600w, assets/img/sala-2-1200.avif 1200w" sizes="(min-width: 48rem) 32vw, 92vw">
-          <source type="image/webp" srcset="assets/img/sala-2-600.webp 600w, assets/img/sala-2-1200.webp 1200w" sizes="(min-width: 48rem) 32vw, 92vw">
-          -->
-          <img src="assets/art/sala-barra.svg" width="900" height="1200" loading="lazy" decoding="async"
-               alt="La barra de Vera con las copas colgadas y los taburetes vacíos antes del servicio.">
+          <source type="image/avif" srcset="assets/img/sala-azulejo-560.avif 560w, assets/img/sala-azulejo-1120.avif 1120w" sizes="(min-width: 48rem) 32vw, 92vw">
+          <source type="image/webp" srcset="assets/img/sala-azulejo-560.webp 560w, assets/img/sala-azulejo-1120.webp 1120w" sizes="(min-width: 48rem) 32vw, 92vw">
+          <img src="assets/img/sala-azulejo-1120.jpg" width="1120" height="1493" loading="lazy" decoding="async"
+               alt="Rincón del comedor junto al azulejo, con dos mesas pequeñas preparadas para el turno de noche.">
         </picture>
-        <figcaption><span>Lám. V · Barra</span><span>Sin reserva</span></figcaption>
+        <figcaption><span>Lám. VII · El rincón</span><span>Mesas 3 y 4</span></figcaption>
       </figure>
       <figure class="lamina">
         <picture>
-          <!--
-          <source type="image/avif" srcset="assets/img/sala-3-600.avif 600w, assets/img/sala-3-1200.avif 1200w" sizes="(min-width: 48rem) 24vw, 92vw">
-          <source type="image/webp" srcset="assets/img/sala-3-600.webp 600w, assets/img/sala-3-1200.webp 1200w" sizes="(min-width: 48rem) 24vw, 92vw">
-          -->
-          <img src="assets/art/sala-mesa.svg" width="1000" height="1000" loading="lazy" decoding="async"
-               alt="Una mesa de dos puesta sobre mantel de papel, con la copa y la panera.">
+          <source type="image/avif" srcset="assets/img/hero-mesa-560.avif 560w, assets/img/hero-mesa-1120.avif 1120w" sizes="(min-width: 48rem) 24vw, 92vw">
+          <source type="image/webp" srcset="assets/img/hero-mesa-560.webp 560w, assets/img/hero-mesa-1120.webp 1120w" sizes="(min-width: 48rem) 24vw, 92vw">
+          <img src="assets/img/hero-mesa-1120.jpg" width="1120" height="1120" loading="lazy" decoding="async"
+               alt="Mesa de dos puesta con cubiertos, vaso y copa sobre la madera.">
         </picture>
-        <figcaption><span>Lám. VI · Mesa 07</span><span>Junto a la ventana</span></figcaption>
+        <figcaption><span>Lám. VIII · Mesa 07</span><span>Junto a la ventana</span></figcaption>
       </figure>
     </div>
   </div>
@@ -1156,12 +1306,10 @@ finish review, the verdict, and DESIGN.md
       <li>
         <figure class="lamina">
           <picture>
-            <!-- Retrato. Bajo el pliegue: lazy obligatorio.
-            <source type="image/avif" srcset="assets/img/nerea-500.avif 500w, assets/img/nerea-1000.avif 1000w" sizes="(min-width: 48rem) 30vw, 92vw">
-            <source type="image/webp" srcset="assets/img/nerea-500.webp 500w, assets/img/nerea-1000.webp 1000w" sizes="(min-width: 48rem) 30vw, 92vw">
-            -->
-            <img src="assets/art/oficio-cocina.svg" width="800" height="1000" loading="lazy" decoding="async"
-                 alt="Grabado del oficio de cocina: dos cuchillos cruzados, sartén de hierro, mortero y un manojo de hierbas.">
+            <source type="image/avif" srcset="assets/img/oficio-cocina-760.avif" sizes="(min-width: 48rem) 30vw, 92vw">
+            <source type="image/webp" srcset="assets/img/oficio-cocina-760.webp" sizes="(min-width: 48rem) 30vw, 92vw">
+            <img src="assets/img/oficio-cocina-760.jpg" width="760" height="950" loading="lazy" decoding="async"
+                 alt="Manos emplatando en el pase de Vera, colocando la guarnición con pinzas bajo la luz de la cocina.">
           </picture>
         </figure>
         <h3 class="equipo__nombre">Nerea Ibarra</h3>
@@ -1172,12 +1320,10 @@ finish review, the verdict, and DESIGN.md
       <li>
         <figure class="lamina">
           <picture>
-            <!--
-            <source type="image/avif" srcset="assets/img/diego-500.avif 500w, assets/img/diego-1000.avif 1000w" sizes="(min-width: 48rem) 30vw, 92vw">
-            <source type="image/webp" srcset="assets/img/diego-500.webp 500w, assets/img/diego-1000.webp 1000w" sizes="(min-width: 48rem) 30vw, 92vw">
-            -->
-            <img src="assets/art/oficio-bodega.svg" width="800" height="1000" loading="lazy" decoding="async"
-                 alt="Grabado del oficio de bodega: tres botellas etiquetadas en su cajón, sacacorchos y copa de cata.">
+            <source type="image/avif" srcset="assets/img/oficio-bodega-760.avif" sizes="(min-width: 48rem) 30vw, 92vw">
+            <source type="image/webp" srcset="assets/img/oficio-bodega-760.webp" sizes="(min-width: 48rem) 30vw, 92vw">
+            <img src="assets/img/oficio-bodega-760.jpg" width="760" height="950" loading="lazy" decoding="async"
+                 alt="Copa de tinto servida en la mesa, junto al plato, en la penumbra del comedor.">
           </picture>
         </figure>
         <h3 class="equipo__nombre">Diego Salom</h3>
@@ -1188,12 +1334,10 @@ finish review, the verdict, and DESIGN.md
       <li>
         <figure class="lamina">
           <picture>
-            <!--
-            <source type="image/avif" srcset="assets/img/carmen-500.avif 500w, assets/img/carmen-1000.avif 1000w" sizes="(min-width: 48rem) 30vw, 92vw">
-            <source type="image/webp" srcset="assets/img/carmen-500.webp 500w, assets/img/carmen-1000.webp 1000w" sizes="(min-width: 48rem) 30vw, 92vw">
-            -->
-            <img src="assets/art/oficio-sala.svg" width="800" height="1000" loading="lazy" decoding="async"
-                 alt="Grabado del oficio de sala: bloc de comandas, campana de servicio, servilleta doblada y reloj de pared.">
+            <source type="image/avif" srcset="assets/img/oficio-sala-760.avif" sizes="(min-width: 48rem) 30vw, 92vw">
+            <source type="image/webp" srcset="assets/img/oficio-sala-760.webp" sizes="(min-width: 48rem) 30vw, 92vw">
+            <img src="assets/img/oficio-sala-760.jpg" width="760" height="950" loading="lazy" decoding="async"
+                 alt="Mesa recién montada antes del turno: copas alineadas, servilleta doblada y cubertería en su sitio.">
           </picture>
         </figure>
         <h3 class="equipo__nombre">Carmen Ocaña</h3>

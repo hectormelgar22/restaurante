@@ -12,7 +12,8 @@ cookies.html          Política de cookies (Consent Mode v2)
 aviso-legal.html      Aviso legal (LSSI-CE)
 assets/css/vera.css   Todo el sistema visual
 assets/js/vera.js     Horario vivo, carta plegable, bodega arrastrable, cookies, formulario
-assets/art/*.svg      Grabados provisionales que ocupan el sitio de las fotos
+assets/img/*          Fotografía (AVIF + WebP + JPG). PROVISIONAL: ver § 5
+assets/art/favicon.svg  Icono de pestaña
 PRODUCT.md            Verdad de producto: para quién es, qué promete, qué no se puede inventar
 DESIGN.md             Sistema de diseño construido (tokens, componentes, motion)
 ```
@@ -66,28 +67,45 @@ El horario está en **tres sitios** y los tres tienen que coincidir:
 2. `index.html` → la tabla de la sección 08.
 3. `index.html` → `openingHoursSpecification` del JSON-LD.
 
-### 5. Fotografía
+### 5. Fotografía — 🔴 LO MÁS URGENTE DE SUSTITUIR
 
-Ahora mismo cada hueco lleva un **grabado SVG dibujado a medida** con las proporciones exactas
-de la foto que va a ir ahí. No es un placeholder gris: se puede publicar así sin que la web
-parezca inacabada.
+La web lleva **25 fotografías de stock de Unsplash**, descargadas a `assets/img/`. Son fotos de
+**otros restaurantes**. Sirven para enseñar el diseño terminado y para que el cliente vea cómo
+va a quedar, pero **no se pueden publicar tal cual**: enseñar el comedor de otro local, o un
+plato que no es el tuyo, engaña a quien está decidiendo dónde cenar. Es el punto que más daño
+hace si se queda sin cambiar.
 
-Para poner fotos reales:
+Licencia: Unsplash License (uso comercial libre, sin atribución obligatoria). No hay problema
+legal; el problema es de honestidad con el comensal.
 
-1. Exporta cada imagen en **AVIF y WebP**, en dos anchos (el de la etiqueta `sizes`).
-2. Súbelas a `assets/img/`.
-3. En `index.html`, busca los bloques `<picture>` y **descomenta** las dos líneas `<source>`
-   que ya están escritas encima de cada `<img>`. El navegador servirá AVIF, caerá a WebP y
-   sólo usará el SVG como último recurso.
-4. Ajusta `width` y `height` del `<img>` a las dimensiones reales para no introducir CLS.
+**Cómo sustituirlas.** La estructura ya está hecha: cada hueco es un `<picture>` con AVIF,
+WebP y JPG, con `width`/`height` declarados y recorte de proporción fija. Sólo hay que
+reemplazar los archivos manteniendo el nombre y la proporción:
 
-Los `<img>` bajo el primer pliegue ya llevan `loading="lazy"` y `decoding="async"`. El único
-que no lo lleva es la lámina de la portada, porque está sobre el pliegue en escritorio y
-retrasarla penalizaría el LCP.
+| Archivo base | Proporción | Qué va ahí |
+|---|---|---|
+| `hero-mesa-560/1120` | 1:1 | Lámina de portada. Una mesa puesta, de noche |
+| `comedor-800/1600` | 4:3 | El comedor lleno |
+| `barra-600/1200` | 3:4 | La barra |
+| `pausa-1400/2400` | 21:9 | Banda a sangre. La sala a última hora |
+| `sala-banco-700/1400` | 4:3 | Galería |
+| `sala-azulejo-560/1120` | 3:4 | Galería |
+| `bodega-800/1600` | 4:3 | Banda del botellero |
+| `oficio-cocina/bodega/sala-760` | 4:5 | Equipo |
+| `p-*-800` (15 archivos) | 4:3 | Un plato por cada uno de la carta |
+| `og-vera.jpg` | 1200×630 | Previsualización al compartir el enlace |
 
-**Falta una imagen que no se puede generar aquí:** `assets/img/og-vera.jpg`, de 1200×630 px,
-para la previsualización al compartir el enlace. Open Graph no admite SVG. Mientras no exista,
-al compartir en WhatsApp o LinkedIn saldrá la tarjeta sin imagen.
+Genera cada una en los tres formatos (`.avif`, `.webp`, `.jpg`). Con
+[Squoosh](https://squoosh.app) o `cwebp`/`avifenc` en local es cuestión de minutos. Si sólo
+tienes JPG, borra las líneas `<source>` correspondientes y funcionará igual, más pesado.
+
+**Sobre el equipo:** las tres fotos son de manos trabajando y de mesas montadas, no retratos.
+Es deliberado: poner la cara de un desconocido bajo el nombre de una persona inventada es
+peor que no poner cara. Cuando tengas retratos reales de tu equipo, cámbialas.
+
+Todos los `<img>` bajo el primer pliegue llevan `loading="lazy"` y `decoding="async"`. El único
+que no lo lleva es la lámina de portada, porque está sobre el pliegue y retrasarla penalizaría
+el LCP.
 
 ### 6. Formulario de reserva
 
@@ -170,9 +188,13 @@ y la web es completamente utilizable **sin JavaScript** (la carta se muestra des
 - El LCP es texto: el logotipo se pinta en el primer frame y **no tiene animación de entrada**.
 - Sólo se animan `transform`, `opacity` y `clip-path`. La única excepción es el acordeón de la
   carta (`grid-template-rows`), que es la excepción sancionada para este patrón.
-- Imágenes con `width`/`height` declarados para no generar CLS.
-- Un solo momento coreografiado (el «pase de impresión» de la portada). El resto de la página
-  no tiene animaciones de scroll: el contenido está visible desde el principio.
+- Imágenes en **AVIF → WebP → JPG** por `<picture>`, con `srcset`/`sizes` y `width`/`height`
+  declarados para no generar CLS. El AVIF pesa un 17 % menos que el JPG equivalente.
+- Las 15 fotos de la carta sólo se descargan cuando se abre su plato: los paneles están
+  plegados y las imágenes son `lazy`.
+- El revelado de las láminas al hacer scroll usa `animation-timeline: view()`: es CSS puro,
+  corre fuera del hilo principal y **no hay ni un solo listener de scroll**. Si el navegador
+  no lo soporta, las fotos simplemente están visibles.
 
 ## Atajos de teclado
 

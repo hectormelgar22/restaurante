@@ -80,15 +80,42 @@ muy abierto en las etiquetas pequeñas. Nunca un solo valor para todo.
 Toda la escala de espacio va en `rem` (`--s1`…`--s10`) para que la página aguante el escalado
 de texto del sistema operativo sin romperse.
 
+## Fotografía
+
+La fotografía es el material principal, y entra siempre en la gramática de la guía: **lámina
+enmarcada, con su pie a dos columnas y su número romano correlativo** (Lám. I a Lám. VIII).
+Nunca una foto suelta a sangre sin pie, salvo la banda del pase, que es la excepción declarada.
+
+- Una sola pieza para todas: `picture` es el marco (borde de 1 px, `overflow: hidden`) e `img`
+  se mueve dentro. Eso permite recortar, revelar y escalar sin tocar el marco.
+- Proporciones fijas por sitio (1:1 portada, 4:3 salas y platos, 3:4 verticales, 4:5 equipo,
+  21:9 banda, 16:5 botellero), con `aspect-ratio` + `object-fit: cover`. Cambiar una foto no
+  mueve el layout.
+- Entrega `AVIF → WebP → JPG` vía `<picture>`, con `srcset`/`sizes`.
+- **El equipo se fotografía por el oficio, no por la cara**: manos emplatando, el vino cayendo,
+  la mesa montada. Poner el retrato de un desconocido bajo un nombre inventado sería peor que
+  no poner ninguno.
+
 ## Movimiento
 
-**Un solo momento coreografiado en toda la página: el pase de impresión de la portada.** La
-ficha entra con `translateY(10px) scale(.988)` y, alrededor de un logotipo que se pinta en el
-primer frame y nunca se anima, las reglas se dibujan con `scaleX(0→1)` y las filas se imprimen
-con `clip-path: inset(0 100% 0 0 → 0)`, escalonadas 42 ms. El logotipo no se anima a propósito:
-es el LCP.
+**Dos gramáticas, y sólo dos.**
 
-Fuera de eso no hay animaciones de scroll. El contenido está visible desde el principio.
+**1 · El pase de impresión (portada).** La ficha entra con `translateY(10px) scale(.988)` y,
+alrededor de un logotipo que se pinta en el primer frame y nunca se anima, las reglas se
+dibujan con `scaleX(0→1)` y las filas se imprimen con `clip-path: inset(0 100% 0 0 → 0)`,
+escalonadas 42 ms. El logotipo no se anima a propósito: es el LCP.
+
+**2 · El revelado de las láminas (scroll).** Cada fotografía se imprime de arriba abajo al
+entrar en pantalla —`clip-path: inset(0 0 100% 0 → 0)`— mientras la imagen se asienta desde
+`scale(1.09)`. Es la misma idea de «esto se está imprimiendo» del pase, aplicada a un único
+tipo de elemento, igual que todos los botones se pulsan igual. Va con
+`animation-timeline: view()`: CSS puro, fuera del hilo principal, **cero listeners de scroll**,
+y con el contenido visible si el navegador no lo soporta.
+
+Nada más se anima al hacer scroll. Ni títulos, ni párrafos, ni secciones.
+
+El hover de foto usa la propiedad independiente `scale` en vez de `transform`, precisamente
+para componerse con el revelado en lugar de pelearse con él.
 
 | Curva | Valor | Uso |
 |---|---|---|

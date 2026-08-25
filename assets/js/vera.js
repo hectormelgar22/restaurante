@@ -291,6 +291,22 @@
     rail.addEventListener('pointerup', soltar);
     rail.addEventListener('pointercancel', soltar);
     rail.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+    // Insinuar el gesto: al entrar la sección, el raíl asoma la etiqueta
+    // siguiente y vuelve. Sin esto nadie descubre que hay seis vinos.
+    var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!quieto && 'IntersectionObserver' in window) {
+      var pista = new IntersectionObserver(function (entradas) {
+        if (!entradas[0].isIntersecting) { return; }
+        pista.disconnect();
+        setTimeout(function () {
+          if (rail.scrollLeft > 4) { return; }   // ya lo movió la persona
+          rail.scrollTo({ left: 46, behavior: 'smooth' });
+          setTimeout(function () { rail.scrollTo({ left: 0, behavior: 'smooth' }); }, 620);
+        }, 420);
+      }, { threshold: 0.5 });
+      pista.observe(rail);
+    }
   }
 
   /* ===================================================================
